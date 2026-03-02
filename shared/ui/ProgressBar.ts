@@ -73,6 +73,11 @@ export class ProgressBar extends Container {
     }
   }
 
+  setFillColor(color: number) {
+    this.config.fillColor = color;
+    this.setProgress(this._progress); // re-render with new color
+  }
+
   get progress() {
     return this._progress;
   }

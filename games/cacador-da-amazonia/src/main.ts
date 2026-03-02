@@ -1,9 +1,10 @@
-import { Application } from 'pixi.js';
+import { Application, Assets } from 'pixi.js';
 import { GameState, SaveData } from './GameState';
 import { GameLoop } from '@shared/idle-core/GameLoop';
 import { SaveManager } from '@shared/save-system/SaveManager';
 import { SceneManager } from '@shared/engine/SceneManager';
 import { GameplayScene } from './scenes/GameplayScene';
+import { ALL_SPRITE_PATHS } from './config/assets';
 
 const GAME_ID = 'cacador-da-amazonia';
 const SAVE_KEY = 'gameState-v2'; // v2 para não conflitar com save antigo
@@ -18,6 +19,10 @@ async function init() {
     antialias: true,
   });
   document.body.appendChild(app.canvas);
+
+  // Preload sprites
+  await Assets.load(ALL_SPRITE_PATHS);
+  console.log('[Cacador] Sprites carregados:', ALL_SPRITE_PATHS.length);
 
   // Save system
   const saveManager = new SaveManager(GAME_ID);
@@ -41,7 +46,7 @@ async function init() {
   });
 
   gameLoop.start();
-  console.log('[Cacador da Amazonia] Jogo iniciado! (v2 — clean restart)');
+  console.log('[Cacador da Amazonia] Jogo iniciado! (v2 — sprites + fadiga)');
 }
 
 init().catch(console.error);
