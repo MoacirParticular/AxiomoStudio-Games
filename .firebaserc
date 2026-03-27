@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "axiomstudiofinal"
+  },
+  "targets": {
+    "axiomstudiofinal": {
+      "hosting": {
+        "axioma-games": [
+          "axiomstudio-games"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
