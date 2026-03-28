@@ -1094,7 +1094,7 @@ export class GameplayScene extends Scene {
     this.gameOverGfx.addChild(bg);
 
     const title = new Text({
-      text: victory ? 'VITORIA!' : 'DERROTA!',
+      text: victory ? t('gameover.victory') : t('gameover.defeat'),
       style: new TextStyle({
         fontSize: 48,
         fill: victory ? '#44ff44' : '#ff4444',
@@ -1112,7 +1112,7 @@ export class GameplayScene extends Scene {
     const sec = elapsed % 60;
     const timeStr = `${min}:${sec.toString().padStart(2, '0')}`;
     const sub = new Text({
-      text: `Sobreviveu: ${timeStr}\nAbates: ${this.gs.abates} | Monstros mortos: ${this.gs.monstrosMortos}\nBronze: ${this.gs.bronze} | Prata: ${this.gs.prata} | Ouro: ${this.gs.ouro}`,
+      text: `${t('gameover.survived', timeStr)}\n${t('gameover.stats', this.gs.abates, this.gs.monstrosMortos)}\n${t('gameover.currency', this.gs.bronze, this.gs.prata, this.gs.ouro)}`,
       style: new TextStyle({
         fontSize: 16,
         fill: '#ffffff',
@@ -1146,7 +1146,7 @@ export class GameplayScene extends Scene {
     this.gameOverGfx.addChild(btnBg);
 
     const btnText = new Text({
-      text: 'Jogar Novamente',
+      text: t('gameover.play_again'),
       style: new TextStyle({
         fontSize: 18,
         fill: '#ffffff',
@@ -1225,7 +1225,7 @@ export class GameplayScene extends Scene {
         this.playerX = MAP.playerSpawn.x;
         this.playerY = MAP.playerSpawn.y;
         this.playerGfx.alpha = 1;
-        this.spawnFloatingText(this.playerX, this.playerY - 30, 'Reviveu!', '#44ff44');
+        this.spawnFloatingText(this.playerX, this.playerY - 30, t('float.revived'), '#44ff44');
       }
       this.playerGfx.x = this.playerX;
       this.playerGfx.y = this.playerY;
@@ -1238,7 +1238,7 @@ export class GameplayScene extends Scene {
       this.playerDead = true;
       this.playerRespawnTimer = 3; // 3 seconds respawn
       this.playerAnim.gotoAndStop(0);
-      this.spawnFloatingText(this.playerX, this.playerY - 30, 'Morreu!', '#ff0000');
+      this.spawnFloatingText(this.playerX, this.playerY - 30, t('float.died'), '#ff0000');
       return;
     }
 
@@ -1387,18 +1387,18 @@ export class GameplayScene extends Scene {
       if (this.dist(this.playerX, this.playerY, item.x, item.y) < PROXIMITY_PICKUP) {
         if (this.gs.isPlayerInventoryFull()) {
           if (this.pickupFeedbackCooldown <= 0) {
-            this.spawnFloatingText(this.playerX, this.playerY - 30, 'Bag cheia!', '#ff4444');
+            this.spawnFloatingText(this.playerX, this.playerY - 30, t('float.bag_full'), '#ff4444');
             this.pickupFeedbackCooldown = 1.5;
           }
         } else if (this.gs.playerInventoryType !== 'none' && this.gs.playerInventoryType !== item.type) {
           if (this.pickupFeedbackCooldown <= 0) {
-            this.spawnFloatingText(this.playerX, this.playerY - 30, 'Tipo diferente!', '#ff8844');
+            this.spawnFloatingText(this.playerX, this.playerY - 30, t('float.wrong_type'), '#ff8844');
             this.pickupFeedbackCooldown = 1.5;
           }
         } else {
           this.gs.playerPickup(item.type, 1);
-          const label = item.type === 'carne_crua' ? 'Carne Crua' : 'Carne Assada';
-          this.spawnFloatingText(item.x, item.y, `+1 ${label}`, '#ff6666');
+          const label = item.type === 'carne_crua' ? t('item.raw_meat') : t('item.cooked_meat');
+          this.spawnFloatingText(item.x, item.y, t('float.pickup', label), '#ff6666');
           this.itemLayer.removeChild(item.gfx);
           this.groundItems.splice(i, 1);
         }
@@ -1444,7 +1444,7 @@ export class GameplayScene extends Scene {
     const loot = MONSTER_LOOT[lootKey] || 5;
     this.gs.bronze += loot;
     this.spawnFloatingText(m.x, m.y - 30, `+${loot}B`, '#ffd700');
-    this.spawnFloatingText(m.x, m.y - 15, 'Morto!', '#44ff44');
+    this.spawnFloatingText(m.x, m.y - 15, t('float.dead'), '#44ff44');
   }
 
   private killAnimal(animal: Animal) {
@@ -1454,7 +1454,7 @@ export class GameplayScene extends Scene {
     this.gs.abates++;
 
     this.spawnGroundItem(animal.x, animal.y, 'carne_crua');
-    this.spawnFloatingText(animal.x, animal.y - 20, 'Abatido!', '#ff4444');
+    this.spawnFloatingText(animal.x, animal.y - 20, t('float.slain'), '#ff4444');
   }
 
   private spawnGroundItem(x: number, y: number, type: InventoryType) {
@@ -1596,7 +1596,7 @@ export class GameplayScene extends Scene {
         c.state = 'eating';
         c.timer = CLIENT_EAT_TIME;
         c.anim.tint = 0xffffff;
-        this.spawnFloatingText(c.x, c.y - 20, 'Comprando!', '#daa520');
+        this.spawnFloatingText(c.x, c.y - 20, t('float.buying'), '#daa520');
       }
     }
 
@@ -1635,7 +1635,7 @@ export class GameplayScene extends Scene {
             c.state = 'leaving';
             c.anim.tint = 0xff0000;
             this.gs.registerClientePerdido();
-            this.spawnFloatingText(c.x, c.y - 20, 'Desistiu!', '#ff4444');
+            this.spawnFloatingText(c.x, c.y - 20, t('float.gave_up'), '#ff4444');
             c.patienceBar.visible = false;
           }
           break;
@@ -1698,7 +1698,7 @@ export class GameplayScene extends Scene {
     container.addChild(anim);
 
     const clientLabel = new Text({
-      text: 'Cliente',
+      text: t('client.label'),
       style: new TextStyle({ fontSize: 9, fill: '#ffffff' }),
     });
     clientLabel.anchor.set(0.5);
@@ -2012,27 +2012,27 @@ export class GameplayScene extends Scene {
   }
 
   private updateHUD() {
-    this.hudMoney.text = `Bronze: ${this.gs.bronze}`;
+    this.hudMoney.text = t('hud.bronze', this.gs.bronze);
 
     if (this.gs.prata > 0 || this.gs.ouro > 0) {
-      let txt = `Prata: ${this.gs.prata}`;
-      if (this.gs.ouro > 0) txt += ` | Ouro: ${this.gs.ouro}`;
+      let txt = t('hud.prata', this.gs.prata);
+      if (this.gs.ouro > 0) txt += ` | ${t('hud.ouro', this.gs.ouro)}`;
       this.hudPrata.text = txt;
     } else {
       this.hudPrata.text = '';
     }
 
     if (this.gs.playerInventoryType === 'none' || this.gs.playerInventoryCount === 0) {
-      this.hudBackpack.text = 'Mochila: vazia';
+      this.hudBackpack.text = t('hud.backpack.empty');
       this.playerCarryText.text = '';
     } else {
-      const typeName = this.gs.playerInventoryType === 'carne_crua' ? 'Carne Crua' : 'Carne Assada';
-      this.hudBackpack.text = `Mochila: ${typeName} x${this.gs.playerInventoryCount}`;
+      const typeName = this.gs.playerInventoryType === 'carne_crua' ? t('item.raw_meat') : t('item.cooked_meat');
+      this.hudBackpack.text = t('hud.backpack', typeName, this.gs.playerInventoryCount);
       this.playerCarryText.text = `${typeName} x${this.gs.playerInventoryCount}`;
     }
 
     const activeMonsters = this.monsters.filter(m => m.alive).length;
-    this.hudAbates.text = `Abates: ${this.gs.abates} | Monstros: ${activeMonsters} (${this.gs.monstrosMortos} mortos)`;
+    this.hudAbates.text = t('hud.hunts', this.gs.abates, activeMonsters, this.gs.monstrosMortos);
 
     this.hudTimer.x = this.app.screen.width / 2;
     this.hudTimer.text = this.formatTime(this.gs.gameTimeSec);
@@ -2047,26 +2047,26 @@ export class GameplayScene extends Scene {
       this.hudTimer.style.fill = '#44ff44';
     }
 
-    this.hudCerca.text = `Cerca: ${Math.floor(this.gs.cercaHp)}/${this.gs.cercaHpMax} | Torres: ${this.gs.torreCount} | HP: ${Math.floor(this.gs.playerHp)}/${this.gs.playerHpMax}`;
+    this.hudCerca.text = t('hud.fence', Math.floor(this.gs.cercaHp), this.gs.cercaHpMax, this.gs.torreCount, Math.floor(this.gs.playerHp), this.gs.playerHpMax);
 
     const wTotal = this.gs.workerCacador + this.gs.workerAjudante + this.gs.workerGarcom + this.gs.workerContador + this.gs.workerArqueiro;
     if (wTotal > 0) {
       const parts: string[] = [];
-      if (this.gs.workerCacador > 0) parts.push(`Cac:${this.gs.workerCacador}`);
-      if (this.gs.workerAjudante > 0) parts.push(`Aju:${this.gs.workerAjudante}`);
-      if (this.gs.workerGarcom > 0) parts.push(`Gar:${this.gs.workerGarcom}`);
-      if (this.gs.workerContador > 0) parts.push(`Con:${this.gs.workerContador}`);
-      if (this.gs.workerArqueiro > 0) parts.push(`Arq:${this.gs.workerArqueiro}`);
-      this.hudWorkers.text = `Workers: ${parts.join(' ')}`;
+      if (this.gs.workerCacador > 0) parts.push(`${t('hud.abbr.cacador')}:${this.gs.workerCacador}`);
+      if (this.gs.workerAjudante > 0) parts.push(`${t('hud.abbr.ajudante')}:${this.gs.workerAjudante}`);
+      if (this.gs.workerGarcom > 0) parts.push(`${t('hud.abbr.garcom')}:${this.gs.workerGarcom}`);
+      if (this.gs.workerContador > 0) parts.push(`${t('hud.abbr.contador')}:${this.gs.workerContador}`);
+      if (this.gs.workerArqueiro > 0) parts.push(`${t('hud.abbr.arqueiro')}:${this.gs.workerArqueiro}`);
+      this.hudWorkers.text = t('hud.workers', parts.join(' '));
     } else {
       this.hudWorkers.text = '';
     }
   }
 
   private updateStationVisuals() {
-    this.mesaCarneText.text = this.gs.depositoCarne > 0 ? `Crua: ${this.gs.depositoCarne}` : '';
-    this.bancadaCarneText.text = this.gs.bancadaCarne > 0 ? `Assada: ${this.gs.bancadaCarne}` : '';
-    this.balcaoCarneText.text = this.gs.balcaoVenda > 0 ? `Venda: ${this.gs.balcaoVenda}` : '';
+    this.mesaCarneText.text = this.gs.depositoCarne > 0 ? t('station.raw_count', this.gs.depositoCarne) : '';
+    this.bancadaCarneText.text = this.gs.bancadaCarne > 0 ? t('station.cooked_count', this.gs.bancadaCarne) : '';
+    this.balcaoCarneText.text = this.gs.balcaoVenda > 0 ? t('station.sell_count', this.gs.balcaoVenda) : '';
   }
 
   // ─── Upgrade Zones (Bag) ───
@@ -2074,10 +2074,10 @@ export class GameplayScene extends Scene {
   private buildUpgradeZones() {
     const upgradeY = MAP.fence.y + 20;
     const configs: { upgradeType: 'player' | 'ajudante' | 'garcom' | 'contador'; x: number; y: number; color: number; labelStr: string }[] = [
-      { upgradeType: 'player',   x: 560, y: upgradeY, color: COLORS.player,         labelStr: 'Bag Caua' },
-      { upgradeType: 'ajudante', x: 630, y: upgradeY, color: COLORS.workerAjudante, labelStr: 'Bag Aju' },
-      { upgradeType: 'garcom',   x: 700, y: upgradeY, color: COLORS.workerGarcom,   labelStr: 'Bag Gar' },
-      { upgradeType: 'contador', x: 770, y: upgradeY, color: COLORS.workerContador, labelStr: 'Bag Con' },
+      { upgradeType: 'player',   x: 560, y: upgradeY, color: COLORS.player,         labelStr: t('upgrade.bag.player') },
+      { upgradeType: 'ajudante', x: 630, y: upgradeY, color: COLORS.workerAjudante, labelStr: t('upgrade.bag.helper') },
+      { upgradeType: 'garcom',   x: 700, y: upgradeY, color: COLORS.workerGarcom,   labelStr: t('upgrade.bag.waiter') },
+      { upgradeType: 'contador', x: 770, y: upgradeY, color: COLORS.workerContador, labelStr: t('upgrade.bag.accountant') },
     ];
 
     for (const cfg of configs) {
@@ -2168,7 +2168,7 @@ export class GameplayScene extends Scene {
         x: baseX - spacing,
         y: baseY,
         color: COLORS.cerca,
-        labelStr: 'Upgrade Cerca',
+        labelStr: t('upgrade.fence'),
         priceStr: this.getCercaUpgradeCostStr(),
       },
       {
@@ -2176,7 +2176,7 @@ export class GameplayScene extends Scene {
         x: baseX,
         y: baseY,
         color: COLORS.restArea,
-        labelStr: 'Upgrade Desc.',
+        labelStr: t('upgrade.rest'),
         priceStr: this.getRestUpgradeCostStr(),
       },
       {
@@ -2184,7 +2184,7 @@ export class GameplayScene extends Scene {
         x: baseX + spacing,
         y: baseY,
         color: 0x6666ff,
-        labelStr: this.gs.hasShield ? 'Upg. Escudo' : 'Escudo Orbital',
+        labelStr: this.gs.hasShield ? t('upgrade.shield.upgrade') : t('upgrade.shield'),
         priceStr: this.getShieldCostStr(),
       },
     ];
@@ -2267,11 +2267,11 @@ export class GameplayScene extends Scene {
             if (!this.gs.hasShield) {
               if (this.gs.buyShield()) {
                 this.buildShieldVisual();
-                this.spawnFloatingText(zone.x, zone.y - 30, 'Escudo Orbital!', '#6666ff');
+                this.spawnFloatingText(zone.x, zone.y - 30, t('float.shield'), '#6666ff');
               }
             } else {
               if (this.gs.upgradeShield()) {
-                this.spawnFloatingText(zone.x, zone.y - 30, 'Escudo melhorado!', '#6666ff');
+                this.spawnFloatingText(zone.x, zone.y - 30, t('float.shield_upgraded'), '#6666ff');
               }
             }
             break;
@@ -2284,17 +2284,17 @@ export class GameplayScene extends Scene {
       switch (zone.type) {
         case 'cerca':
           zone.priceText.text = this.getCercaUpgradeCostStr();
-          zone.labelText.text = this.gs.cercaLevel >= FENCE.upgrades.length ? 'Cerca MAX' : 'Upgrade Cerca';
+          zone.labelText.text = this.gs.cercaLevel >= FENCE.upgrades.length ? t('upgrade.fence.max') : t('upgrade.fence');
           break;
         case 'descanso':
           zone.priceText.text = this.getRestUpgradeCostStr();
-          zone.labelText.text = this.gs.restLevel >= REST_AREA.upgrades.length ? 'Desc. MAX' : 'Upgrade Desc.';
+          zone.labelText.text = this.gs.restLevel >= REST_AREA.upgrades.length ? t('upgrade.rest.max') : t('upgrade.rest');
           break;
         case 'escudo':
           zone.priceText.text = this.getShieldCostStr();
           zone.labelText.text = this.gs.hasShield
-            ? (this.gs.shieldLevel >= ORBITAL_SHIELD.upgrades.length ? 'Escudo MAX' : 'Upg. Escudo')
-            : 'Escudo Orbital';
+            ? (this.gs.shieldLevel >= ORBITAL_SHIELD.upgrades.length ? t('upgrade.shield.max') : t('upgrade.shield.upgrade'))
+            : t('upgrade.shield');
           break;
       }
     }
@@ -2342,11 +2342,11 @@ export class GameplayScene extends Scene {
 
   private buildHireZones() {
     const configs: { type: WorkerType; color: number; iconStr: string; labelStr: string }[] = [
-      { type: 'cacador',  color: COLORS.workerCacador,  iconStr: 'CA', labelStr: 'Cacador' },
-      { type: 'ajudante', color: COLORS.workerAjudante, iconStr: 'AJ', labelStr: 'Ajudante' },
-      { type: 'garcom',   color: COLORS.workerGarcom,   iconStr: 'GA', labelStr: 'Garcom' },
-      { type: 'contador', color: COLORS.workerContador, iconStr: 'CO', labelStr: 'Contador' },
-      { type: 'arqueiro', color: COLORS.workerArqueiro, iconStr: 'AR', labelStr: 'Arqueiro' },
+      { type: 'cacador',  color: COLORS.workerCacador,  iconStr: 'CA', labelStr: t('worker.hunter') },
+      { type: 'ajudante', color: COLORS.workerAjudante, iconStr: 'AJ', labelStr: t('worker.helper') },
+      { type: 'garcom',   color: COLORS.workerGarcom,   iconStr: 'GA', labelStr: t('worker.waiter') },
+      { type: 'contador', color: COLORS.workerContador, iconStr: 'CO', labelStr: t('worker.accountant') },
+      { type: 'arqueiro', color: COLORS.workerArqueiro, iconStr: 'AR', labelStr: t('worker.archer') },
     ];
 
     for (const cfg of configs) {
@@ -2374,7 +2374,7 @@ export class GameplayScene extends Scene {
       const costStr = costBronze > 0 ? `${costBronze}B` : `${costPrata}P`;
 
       const labelText = new Text({
-        text: hired ? 'Contratado!' : cfg.labelStr,
+        text: hired ? t('worker.hired') : cfg.labelStr,
         style: new TextStyle({
           fontSize: 10,
           fill: hired ? '#44ff44' : '#ffffff',
@@ -2409,11 +2409,11 @@ export class GameplayScene extends Scene {
 
   private getWorkerName(type: WorkerType): string {
     switch (type) {
-      case 'cacador':  return 'Cacador';
-      case 'ajudante': return 'Ajudante';
-      case 'garcom':   return 'Garcom';
-      case 'contador': return 'Contador';
-      case 'arqueiro': return 'Arqueiro';
+      case 'cacador':  return t('worker.hunter');
+      case 'ajudante': return t('worker.helper');
+      case 'garcom':   return t('worker.waiter');
+      case 'contador': return t('worker.accountant');
+      case 'arqueiro': return t('worker.archer');
     }
   }
 
@@ -2433,7 +2433,7 @@ export class GameplayScene extends Scene {
       const max = this.gs.getMaxWorkers(zone.type);
 
       if (max === 0) {
-        zone.labelText.text = `${this.getWorkerName(zone.type)} (bloq)`;
+        zone.labelText.text = `${this.getWorkerName(zone.type)} ${t('worker.locked')}`;
         zone.labelText.style.fill = '#888888';
         zone.priceText.text = '';
         continue;
@@ -2444,7 +2444,7 @@ export class GameplayScene extends Scene {
       if (allHired !== zone.hired) {
         zone.hired = allHired;
         if (allHired) {
-          zone.labelText.text = 'Contratado!';
+          zone.labelText.text = t('worker.hired');
           zone.labelText.style.fill = '#44ff44';
           zone.priceText.text = '';
         } else {
@@ -2464,7 +2464,7 @@ export class GameplayScene extends Scene {
           if (this.gs.hireWorker(zone.type)) {
             zone.hired = count + 1 >= max;
             if (zone.hired) {
-              zone.labelText.text = 'Contratado!';
+              zone.labelText.text = t('worker.hired');
               zone.labelText.style.fill = '#44ff44';
               zone.priceText.text = '';
             }
@@ -2480,7 +2480,7 @@ export class GameplayScene extends Scene {
             bgChild.stroke({ color: 0x44ff44, width: 2 });
 
             this.spawnWorkerNPC(zone.type);
-            this.spawnFloatingText(zone.x, zone.y - 30, `${this.getWorkerName(zone.type)} contratado!`, '#44ff44');
+            this.spawnFloatingText(zone.x, zone.y - 30, t('worker.hired_name', this.getWorkerName(zone.type)), '#44ff44');
           }
         }
       }
@@ -2629,7 +2629,7 @@ export class GameplayScene extends Scene {
           w.vigor = VIGOR.max;
           w.state = 'idle';
           w.stateTimer = 0.3;
-          this.spawnFloatingText(w.x, w.y - 20, 'Descansado!', '#44ff44');
+          this.spawnFloatingText(w.x, w.y - 20, t('float.rested'), '#44ff44');
         }
         this.updateWorkerVisual(w, dt);
         continue;
@@ -2655,7 +2655,7 @@ export class GameplayScene extends Scene {
       if (w.type === 'contador') {
         w.carryText.text = `${w.carrying}B`;
       } else {
-        const typeLabel = w.type === 'garcom' ? 'Assada' : 'Crua';
+        const typeLabel = w.type === 'garcom' ? t('station.cooked') : t('station.raw');
         w.carryText.text = `${typeLabel} x${w.carrying}`;
       }
     } else {
@@ -2666,7 +2666,7 @@ export class GameplayScene extends Scene {
   }
 
   private getWorkerStateLabel(w: WorkerNPC): string {
-    if (w.state === 'walking_to_rest') return 'Cansado...';
+    if (w.state === 'walking_to_rest') return t('state.tired');
     if (w.state === 'resting') return 'zzZ';
 
     switch (w.type) {
