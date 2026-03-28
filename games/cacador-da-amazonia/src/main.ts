@@ -49,4 +49,12 @@ async function init() {
   console.log('[Cacador da Amazonia] Jogo iniciado! (v2 — sprites + fadiga)');
 }
 
-init().catch(console.error);
+// Aguarda autenticacao (auth.js) antes de iniciar o jogo.
+// Se auth.js nao estiver presente ou ja concluiu, inicia imediatamente.
+if ((window as any).__AXIOM_READY__) {
+  init().catch(console.error);
+} else {
+  window.addEventListener('axiom-auth-ready', function () {
+    init().catch(console.error);
+  }, { once: true });
+}
