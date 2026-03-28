@@ -1,8 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" id="html-root">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="description" id="meta-description" content="Universe Axiom Games - Jogue Cacador da Amazonia e outros jogos idle no seu navegador!" />
+  <link rel="alternate" hreflang="pt-BR" href="/" />
+  <link rel="alternate" hreflang="en" href="/" />
+  <link rel="alternate" hreflang="x-default" href="/" />
   <title>Universe Axiom Games</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -12,9 +16,60 @@
       touch-action: none;
     }
     canvas { display: block; }
+    #lang-selector {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.75);
+      color: #ffffff;
+      border: 1px solid #555555;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 12px;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+      outline: none;
+    }
+    #lang-selector option { background: #222222; }
   </style>
+  <script>
+    // Aplica idioma antes do render para evitar flash de conteúdo errado
+    (function () {
+      var STORAGE_KEY = 'axiom-games-lang';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var lang = (saved === 'pt-BR' || saved === 'en')
+        ? saved
+        : ((navigator.language || '').startsWith('pt') ? 'pt-BR' : 'en');
+      document.documentElement.lang = lang;
+      var descriptions = {
+        'pt-BR': 'Universe Axiom Games - Jogue Cacador da Amazonia e outros jogos idle no seu navegador!',
+        'en': 'Universe Axiom Games - Play Cacador da Amazonia and other idle games in your browser!'
+      };
+      var meta = document.getElementById('meta-description');
+      if (meta) meta.setAttribute('content', descriptions[lang] || descriptions['pt-BR']);
+      window.__AXIOM_LANG__ = lang;
+    })();
+  </script>
 </head>
 <body>
+  <select id="lang-selector" aria-label="Idioma / Language">
+    <option value="pt-BR">PT-BR</option>
+    <option value="en">EN</option>
+  </select>
+  <script>
+    (function () {
+      var sel = document.getElementById('lang-selector');
+      if (sel) {
+        sel.value = window.__AXIOM_LANG__ || 'pt-BR';
+        sel.addEventListener('change', function () {
+          var STORAGE_KEY = 'axiom-games-lang';
+          localStorage.setItem(STORAGE_KEY, sel.value);
+          location.reload();
+        });
+      }
+    })();
+  </script>
   <script type="module" src="/games/cacador-da-amazonia/src/main.ts"></script>
   <script src="/error-logger.js"></script>
 </body>

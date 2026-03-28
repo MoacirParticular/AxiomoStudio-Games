@@ -13,6 +13,7 @@ import {
 import { InputManager } from '../systems/InputManager';
 import { CameraSystem } from '../systems/CameraSystem';
 import { COLORS, SIZES, MAP, SPRITES, CHAR_SHEET, MONSTER_SHEET, SPRITE_SCALE, VIGOR } from '../config/assets';
+import { t } from '@shared/i18n';
 
 // ─── Constantes de Gameplay ───
 const PLAYER_SPEED = 150;
@@ -578,7 +579,7 @@ export class GameplayScene extends Scene {
     this.assadorGfx.addChild(zonaEntrada);
 
     const lblCrua = new Text({
-      text: 'Crua',
+      text: t('station.raw'),
       style: new TextStyle({ fontSize: 9, fill: '#ff8888' }),
     });
     lblCrua.anchor.set(0.5);
@@ -606,7 +607,7 @@ export class GameplayScene extends Scene {
     this.assadorGfx.addChild(zonaSaida);
 
     const lblAssada = new Text({
-      text: 'Assada',
+      text: t('station.cooked'),
       style: new TextStyle({ fontSize: 9, fill: '#ffcc66' }),
     });
     lblAssada.anchor.set(0.5);
@@ -625,7 +626,7 @@ export class GameplayScene extends Scene {
     this.assadorGfx.addChild(arrow2);
 
     const assadorLabel = new Text({
-      text: 'Mesa do Assador',
+      text: t('station.grill'),
       style: new TextStyle({ fontSize: 11, fill: '#ffffff', fontWeight: 'bold' }),
     });
     assadorLabel.anchor.set(0.5);
@@ -678,7 +679,7 @@ export class GameplayScene extends Scene {
     this.balcaoGfx.addChild(balcaoBody);
 
     const balcaoLabel = new Text({
-      text: 'Balcao de Venda',
+      text: t('station.counter'),
       style: new TextStyle({ fontSize: 10, fill: '#ffffff', fontWeight: 'bold' }),
     });
     balcaoLabel.anchor.set(0.5);
@@ -716,7 +717,7 @@ export class GameplayScene extends Scene {
     bancoGfx.addChild(bancoIcon);
 
     const bancoLabel = new Text({
-      text: 'Banco',
+      text: t('station.bank'),
       style: new TextStyle({ fontSize: 11, fill: '#ffffff', fontWeight: 'bold' }),
     });
     bancoLabel.anchor.set(0.5);
@@ -749,7 +750,7 @@ export class GameplayScene extends Scene {
     this.restAreaGfx.addChild(bg);
 
     const restLabel = new Text({
-      text: 'Descanso',
+      text: t('station.rest'),
       style: new TextStyle({ fontSize: 10, fill: '#88cc88', fontWeight: 'bold' }),
     });
     restLabel.anchor.set(0.5);
@@ -817,7 +818,7 @@ export class GameplayScene extends Scene {
     hudBg.roundRect(4, 4, 260, 120, 6).fill({ color: 0x000000, alpha: 0.5 });
     this.uiLayer.addChild(hudBg);
 
-    this.hudMoney = new Text({ text: 'Bronze: 0', style });
+    this.hudMoney = new Text({ text: t('hud.bronze', 0), style });
     this.hudMoney.x = 12;
     this.hudMoney.y = 8;
     this.uiLayer.addChild(this.hudMoney);
@@ -827,12 +828,12 @@ export class GameplayScene extends Scene {
     this.hudPrata.y = 28;
     this.uiLayer.addChild(this.hudPrata);
 
-    this.hudBackpack = new Text({ text: 'Mochila: vazia', style: new TextStyle({ ...style, fontSize: 13 }) });
+    this.hudBackpack = new Text({ text: t('hud.backpack.empty'), style: new TextStyle({ ...style, fontSize: 13 }) });
     this.hudBackpack.x = 12;
     this.hudBackpack.y = 48;
     this.uiLayer.addChild(this.hudBackpack);
 
-    this.hudAbates = new Text({ text: 'Abates: 0', style: new TextStyle({ ...style, fontSize: 11, fill: '#aaaaaa' }) });
+    this.hudAbates = new Text({ text: t('hud.hunts', 0, 0, 0), style: new TextStyle({ ...style, fontSize: 11, fill: '#aaaaaa' }) });
     this.hudAbates.x = 12;
     this.hudAbates.y = 66;
     this.uiLayer.addChild(this.hudAbates);
@@ -1054,8 +1055,7 @@ export class GameplayScene extends Scene {
     }
     if (waveIdx > this.lastWaveIndex) {
       this.lastWaveIndex = waveIdx;
-      const waveNames = ['Onda 1: Selvagens!', 'Onda 2: Agressivos!', 'Onda 3: Voadores!',
-                          'Onda 4: Elites!', 'Onda 5: Caos!', 'Onda 6: Inferno!'];
+      const waveNames = [t('wave.0'), t('wave.1'), t('wave.2'), t('wave.3'), t('wave.4'), t('wave.5')];
       if (waveIdx >= 0 && waveIdx < waveNames.length) {
         this.showWaveAlert(waveNames[waveIdx]);
       }
