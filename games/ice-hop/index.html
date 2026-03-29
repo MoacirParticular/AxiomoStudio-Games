@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Ice Hop — Pule em plataformas de gelo e suba o mais alto possível!" />
+  <title>Ice Hop — Axiom Games</title>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #0a1628;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #c8e8ff;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #game-canvas {
+      display: block;
+      position: fixed;
+      top: 0; left: 0;
+    }
+
+    /* ─── Overlays ──────────────────────────────────────────── */
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 28px 20px;
+      pointer-events: none;
+    }
+    .screen.show {
+      display: flex;
+      pointer-events: all;
+    }
+
+    /* ─── Menu ──────────────────────────────────────────────── */
+    #screen-menu {
+      background: radial-gradient(ellipse at center,
+        rgba(8,18,40,0.96) 0%,
+        rgba(4,10,28,0.98) 100%);
+    }
+
+    .game-title {
+      font-size: clamp(42px, 10vw, 80px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: linear-gradient(160deg, #ffffff 0%, #a0d8ff 40%, #40a8f0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 24px rgba(100,200,255,0.5));
+    }
+
+    .game-subtitle {
+      font-size: clamp(12px, 2.5vw, 15px);
+      color: #4888aa;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Legenda das plataformas */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+      max-width: 480px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(100,180,255,0.12);
+      border-radius: 8px;
+      font-size: 13px;
+      color: #88aacc;
+    }
+    .plat-badge {
+      width: 30px; height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .plat-normal  { background: #c8f0ff; border: 1.5px solid #6ad4f4; }
+    .plat-fragile { background: #ffe8c8; border: 1.5px solid #e8a060; }
+    .plat-moving  { background: #a8e8ff; border: 1.5px solid #40b8e8; }
+    .plat-spring  { background: #c8ffcc; border: 1.5px solid #50d860; }
+
+    .play-btn {
+      margin-top: 10px;
+      padding: 17px 64px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #40b8f0, #0068cc);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: transform 0.14s, box-shadow 0.14s, filter 0.14s;
+      box-shadow: 0 0 32px rgba(40,140,255,0.4);
+      text-transform: uppercase;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+    .play-btn:hover  { transform: translateY(-3px); filter: brightness(1.15); box-shadow: 0 0 48px rgba(40,140,255,0.6); }
+    .play-btn:active { transform: translateY(0); }
+
+    .controls-hint {
+      font-size: 12px;
+      color: #2a4060;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    /* ─── Game Over ─────────────────────────────────────────── */
+    #screen-gameover {
+      background: radial-gradient(ellipse at center,
+        rgba(6,14,36,0.97) 0%,
+        rgba(3,8,22,0.98) 100%);
+    }
+
+    .go-title {
+      font-size: clamp(30px, 7vw, 56px);
+      font-weight: 900;
+      background: linear-gradient(135deg, #88ccff, #4488ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+    }
+
+    .go-score-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .go-label {
+      font-size: 11px;
+      color: #3a5878;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .go-score {
+      font-size: clamp(40px, 9vw, 72px);
+      font-weight: 900;
+      color: #78d4ff;
+      text-shadow: 0 0 28px rgba(80,180,255,0.55);
+      font-family: monospace;
+    }
+
+    .go-unit {
+      font-size: 20px;
+      font-weight: 400;
+      color: #4888aa;
+      margin-left: 4px;
+    }
+
+    .go-best {
+      font-size: 14px;
+      color: #3a6080;
+    }
+    .go-best span { color: #40a0e0; font-weight: 700; }
+
+    .go-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .go-btn {
+      padding: 13px 32px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .go-btn.primary {
+      border: none;
+      background: linear-gradient(135deg, #40b8f0, #0068cc);
+      color: #fff;
+      box-shadow: 0 0 24px rgba(40,140,255,0.35);
+    }
+    .go-btn.primary:hover { filter: brightness(1.15); transform: translateY(-2px); }
+
+    .go-btn.secondary {
+      border: 2px solid rgba(60,120,200,0.35);
+      background: transparent;
+      color: #4880aa;
+    }
+    .go-btn.secondary:hover { border-color: #4080cc; color: #60a0cc; }
+
+    /* ─── Lang selector ─────────────────────────────────────── */
+    #lang-selector {
+      position: fixed;
+      top: 8px; right: 8px;
+      z-index: 9999;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      border: 1px solid #224;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    #lang-selector option { background: #0d1a30; }
+
+    /* ─── Back link ─────────────────────────────────────────── */
+    .back-link {
+      position: fixed;
+      top: 8px; left: 8px;
+      z-index: 9999;
+      font-size: 12px;
+      color: #2a4060;
+      text-decoration: none;
+      padding: 3px 8px;
+      border: 1px solid #1a2a40;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.55);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .back-link:hover { color: #4080cc; border-color: #2255aa; }
+
+    /* ─── Indicador de toque mobile ─────────────────────────── */
+    .touch-hint {
+      position: fixed;
+      bottom: 16px;
+      left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 12px;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .touch-hint.visible { opacity: 1; }
+    .touch-zone {
+      width: 80px; height: 80px;
+      border: 2px solid rgba(100,180,255,0.18);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: rgba(100,180,255,0.25);
+    }
+  </style>
+
+  <script>
+    (function () {
+      var k = 'axiom-games-lang';
+      var s = localStorage.getItem(k);
+      var l = (s === 'pt-BR' || s === 'en') ? s
+            : ((navigator.language || '').startsWith('pt') ? 'pt-BR' : 'en');
+      document.documentElement.lang = l;
+      window.__AXIOM_LANG__ = l;
+    })();
+  </script>
+</head>
+<body>
+
+<a class="back-link" href="/">← Jogos</a>
+
+<select id="lang-selector" aria-label="Idioma / Language">
+  <option value="pt-BR">PT-BR</option>
+  <option value="en">EN</option>
+</select>
+
+<!-- Canvas do jogo -->
+<canvas id="game-canvas"></canvas>
+
+<!-- Indicador de toque -->
+<div class="touch-hint" id="touch-hint">
+  <div class="touch-zone">←</div>
+  <div class="touch-zone">→</div>
+</div>
+
+<!-- ── MENU ──────────────────────────────────────────────────────────────── -->
+<div id="screen-menu" class="screen show">
+  <div class="game-title">Ice Hop</div>
+  <div class="game-subtitle">Suba &nbsp;·&nbsp; Sobreviva &nbsp;·&nbsp; Recorde</div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <div class="plat-badge plat-normal"></div>
+      <span>Normal — pulo padrão</span>
+    </div>
+    <div class="legend-item">
+      <div class="plat-badge plat-fragile"></div>
+      <span>Frágil — quebra ao pisar</span>
+    </div>
+    <div class="legend-item">
+      <div class="plat-badge plat-moving"></div>
+      <span>Móvel — se desloca</span>
+    </div>
+    <div class="legend-item">
+      <div class="plat-badge plat-spring"></div>
+      <span>Mola — pulo extra alto</span>
+    </div>
+    <div class="legend-item">
+      <span style="font-size:18px">🟡</span>
+      <span>Moeda — +5 pontos</span>
+    </div>
+    <div class="legend-item">
+      <span style="font-size:18px">🟠</span>
+      <span>Boost — pulo potenciado</span>
+    </div>
+  </div>
+
+  <button id="btn-play" class="play-btn">JOGAR</button>
+  <div class="controls-hint">← → ou A D &nbsp;·&nbsp; Toque nas metades da tela &nbsp;·&nbsp; Incline no mobile</div>
+</div>
+
+<!-- ── GAME OVER ──────────────────────────────────────────────────────────── -->
+<div id="screen-gameover" class="screen">
+  <div class="go-title">Fim de jogo</div>
+
+  <div class="go-score-block">
+    <div class="go-label">Altura alcançada</div>
+    <div class="go-score">
+      <span id="go-final-score">0</span><span class="go-unit">m</span>
+    </div>
+    <div class="go-best">Recorde: <span id="go-best">0</span> m</div>
+  </div>
+
+  <div class="go-btns">
+    <button id="btn-play-again" class="go-btn primary">Jogar novamente</button>
+    <button id="btn-menu-back"  class="go-btn secondary">Menu</button>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer src="/auth.js"></script>
+<script defer src="/profile.js"></script>
+
+<script type="module" src="./src/main.ts"></script>
+
+<script>
+  // Lang selector
+  (function () {
+    var sel = document.getElementById('lang-selector');
+    if (sel) {
+      sel.value = window.__AXIOM_LANG__ || 'pt-BR';
+      sel.addEventListener('change', function () {
+        localStorage.setItem('axiom-games-lang', sel.value);
+        location.reload();
+      });
+    }
+  })();
+
+  // Mostra hint de toque apenas em dispositivos touch
+  (function () {
+    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+      var hint = document.getElementById('touch-hint');
+      if (hint) hint.classList.add('visible');
+    }
+  })();
+</script>
+
+</body>
+</html>
