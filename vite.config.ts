@@ -14,6 +14,16 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    sourcemap: true,
+    sourcemap: false,
+    target: 'es2020',
+    chunkSizeWarningLimit: 1500,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-pixi': ['pixi.js'],
+          'vendor-storage': ['localforage', 'break_infinity.js'],
+        },
+      },
+    },
   },
 });

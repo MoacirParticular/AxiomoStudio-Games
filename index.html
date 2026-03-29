@@ -7,6 +7,11 @@
   <link rel="alternate" hreflang="pt-BR" href="/" />
   <link rel="alternate" hreflang="en" href="/" />
   <link rel="alternate" hreflang="x-default" href="/" />
+  <!-- Resource hints para Firebase CDN (melhora LCP/TTFB) -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.googleapis.com" crossorigin />
+  <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com" />
+  <link rel="dns-prefetch" href="https://firebaseapp.com" />
   <title>Universe Axiom Games</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -70,15 +75,15 @@
       }
     })();
   </script>
-  <!-- Firebase SDK (compat) -->
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
-  <!-- Auth com spinner — deve vir antes do jogo -->
-  <script src="/auth.js"></script>
+  <!-- Firebase SDK (compat) — defer não bloqueia parsing -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+  <!-- Auth com spinner — defer mantém ordem de execução após Firebase -->
+  <script defer src="/auth.js"></script>
   <!-- Perfil do usuário (nome + avatar) -->
-  <script src="/profile.js"></script>
+  <script defer src="/profile.js"></script>
   <script type="module" src="/games/cacador-da-amazonia/src/main.ts"></script>
-  <script src="/error-logger.js"></script>
+  <script defer src="/error-logger.js"></script>
 </body>
 </html>
