@@ -6,6 +6,7 @@ export default defineConfig({
     alias: {
       '@shared': resolve(__dirname, 'shared'),
       '@cacador': resolve(__dirname, 'games/cacador-da-amazonia/src'),
+      '@desenhe': resolve(__dirname, 'games/desenhe-isso/src'),
     },
   },
   server: {
@@ -18,6 +19,10 @@ export default defineConfig({
     target: 'es2020',
     chunkSizeWarningLimit: 1500,
     rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        'desenhe-isso': resolve(__dirname, 'games/desenhe-isso/index.html'),
+      },
       output: {
         manualChunks: {
           'vendor-pixi': ['pixi.js'],

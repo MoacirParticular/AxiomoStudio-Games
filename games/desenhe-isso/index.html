@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Desenhe Isso! — Jogue, desenhe e veja se a IA consegue adivinhar o que você fez." />
+  <title>Desenhe Isso! — Axiom Games</title>
+
+  <style>
+    /* ─── Reset ──────────────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f0f1a;
+      color: #f0f0f0;
+      touch-action: none;
+    }
+
+    /* ─── Layout raiz ────────────────────────────────────────── */
+    #app {
+      width: 100vw; height: 100vh;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ─── Header ─────────────────────────────────────────────── */
+    #game-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #1a1a2e;
+      border-bottom: 1px solid #2d2d4e;
+      flex-shrink: 0;
+      gap: 8px;
+    }
+    #game-header.visible { display: flex; }
+    .hud-group { display: flex; align-items: center; gap: 12px; }
+    .hud-badge {
+      font-size: 13px; font-weight: 600;
+      background: #2d2d4e; border-radius: 6px;
+      padding: 4px 10px; white-space: nowrap;
+    }
+    .hud-time {
+      font-size: 18px; font-weight: 700;
+      color: #6ee7b7;
+      background: #2d2d4e; border-radius: 6px;
+      padding: 4px 12px;
+      min-width: 56px; text-align: center;
+    }
+    .hud-time.warning { color: #fbbf24; }
+    .hud-time.urgent  { color: #ef4444; animation: pulse 0.6s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    /* ─── Área de jogo ───────────────────────────────────────── */
+    #game-area {
+      flex: 1; display: flex; flex-direction: column;
+      overflow: hidden; position: relative;
+    }
+
+    /* ─── Screens ─────────────────────────────────────────────── */
+    .screen {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 16px; gap: 12px;
+    }
+
+    /* ─── Menu ───────────────────────────────────────────────── */
+    #screen-menu {
+      background: radial-gradient(ellipse at center, #1a1a3e 0%, #0f0f1a 70%);
+    }
+    .menu-logo {
+      font-size: clamp(28px, 6vw, 52px);
+      font-weight: 900;
+      background: linear-gradient(135deg, #6ee7b7, #3b82f6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; text-align: center;
+    }
+    .menu-subtitle {
+      font-size: clamp(13px, 2vw, 16px);
+      color: #9ca3af; text-align: center;
+    }
+    .menu-pick { font-size: 14px; color: #d1d5db; margin-top: 8px; }
+    .diff-group {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    }
+    .diff-btn {
+      padding: 10px 22px; border-radius: 8px; border: 2px solid #2d2d4e;
+      background: #1a1a2e; color: #d1d5db;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .diff-btn:hover  { border-color: #6ee7b7; color: #6ee7b7; }
+    .diff-btn.selected { border-color: #6ee7b7; background: #0d3a2e; color: #6ee7b7; }
+    .play-btn {
+      margin-top: 8px; padding: 14px 48px;
+      border-radius: 10px; border: none;
+      background: linear-gradient(135deg, #6ee7b7, #3b82f6);
+      color: #0f0f1a; font-size: 18px; font-weight: 800;
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 20px rgba(110, 231, 183, 0.3);
+    }
+    .play-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(110, 231, 183, 0.45); }
+    .play-btn:active { transform: translateY(0); }
+
+    /* ─── Playing screen ─────────────────────────────────────── */
+    #screen-playing {
+      padding: 0; background: #0f0f1a;
+      justify-content: flex-start; align-items: stretch;
+    }
+
+    /* Palavra + AI strip */
+    #word-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 12px; background: #1a1a2e;
+      border-bottom: 1px solid #2d2d4e;
+      flex-shrink: 0; gap: 8px; flex-wrap: wrap;
+    }
+    #word-label { font-size: 12px; color: #9ca3af; }
+    #word-display {
+      font-size: clamp(18px, 4vw, 28px);
+      font-weight: 800; letter-spacing: 2px;
+      color: #fbbf24;
+    }
+    #ai-status {
+      font-size: clamp(11px, 1.8vw, 14px);
+      border-radius: 6px; padding: 4px 10px;
+      background: #2d2d4e; color: #9ca3af;
+      transition: background 0.3s, color 0.3s;
+      max-width: 280px; text-align: right;
+    }
+    .ai-thinking { background: #312e81 !important; color: #a5b4fc !important; animation: pulse 1s infinite; }
+    .ai-partial   { background: #451a03 !important; color: #fbbf24 !important; }
+    .ai-correct   { background: #064e3b !important; color: #6ee7b7 !important; }
+    .ai-wrong     { background: #1c1917 !important; color: #9ca3af !important; }
+
+    /* Canvas wrapper */
+    #canvas-wrapper {
+      flex: 1; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      background: #0f0f1a; overflow: hidden;
+    }
+    #drawing-canvas {
+      display: block;
+      max-width: 100%; max-height: 100%;
+      /* Mantém proporção 800x550 */
+      aspect-ratio: 800 / 550;
+      cursor: crosshair;
+      border-radius: 4px;
+      box-shadow: 0 0 0 2px #2d2d4e;
+      touch-action: none;
+    }
+
+    /* Toolbar */
+    #toolbar {
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 6px;
+      padding: 6px 10px; background: #1a1a2e;
+      border-top: 1px solid #2d2d4e; flex-shrink: 0;
+    }
+    .tool-group {
+      display: flex; gap: 4px; align-items: center;
+    }
+    .tool-sep {
+      width: 1px; height: 28px; background: #2d2d4e; margin: 0 2px;
+    }
+    .tool-btn {
+      width: 36px; height: 36px; border-radius: 6px;
+      border: 2px solid transparent;
+      background: #2d2d4e; color: #d1d5db;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .tool-btn:hover  { border-color: #6ee7b7; color: #6ee7b7; }
+    .tool-btn.selected { border-color: #6ee7b7; background: #0d3a2e; color: #6ee7b7; }
+    .tool-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .tool-btn:disabled:hover { border-color: transparent; color: #d1d5db; }
+
+    /* Color palette */
+    #color-palette { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+    .color-btn {
+      width: 26px; height: 26px; border-radius: 50%;
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .color-btn:hover   { transform: scale(1.2); }
+    .color-btn.selected { box-shadow: 0 0 0 3px #6ee7b7; transform: scale(1.15); }
+
+    /* ─── Round over ──────────────────────────────────────────── */
+    #screen-roundover {
+      background: #0f0f1a;
+    }
+    .roundover-title {
+      font-size: clamp(22px, 5vw, 36px); font-weight: 800;
+    }
+    .roundover-title.won  { color: #6ee7b7; }
+    .roundover-title.lost { color: #ef4444; }
+    .roundover-info {
+      font-size: 14px; color: #9ca3af; text-align: center;
+    }
+    .roundover-points {
+      font-size: clamp(24px, 5vw, 40px); font-weight: 800;
+      color: #fbbf24;
+    }
+    .roundover-total { font-size: 14px; color: #9ca3af; }
+    .next-btn {
+      padding: 12px 36px; border-radius: 8px; border: none;
+      background: linear-gradient(135deg, #6ee7b7, #3b82f6);
+      color: #0f0f1a; font-size: 16px; font-weight: 700;
+      cursor: pointer; transition: transform 0.15s;
+    }
+    .next-btn:hover { transform: translateY(-2px); }
+
+    /* ─── Game over ───────────────────────────────────────────── */
+    #screen-gameover { background: #0f0f1a; gap: 14px; }
+    .gameover-title {
+      font-size: clamp(24px, 5vw, 40px); font-weight: 800;
+      background: linear-gradient(135deg, #6ee7b7, #3b82f6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gameover-score { font-size: clamp(18px, 3vw, 28px); font-weight: 700; color: #fbbf24; }
+    .gameover-rounds { font-size: 14px; color: #9ca3af; }
+    #gameover-history {
+      display: flex; flex-direction: column; gap: 4px;
+      max-height: 160px; overflow-y: auto; width: 100%; max-width: 320px;
+    }
+    .history-item {
+      padding: 6px 12px; border-radius: 6px;
+      font-size: 13px; font-weight: 600;
+    }
+    .history-item.won  { background: #064e3b; color: #6ee7b7; }
+    .history-item.lost { background: #450a0a; color: #fca5a5; }
+    .gameover-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .gameover-btn {
+      padding: 12px 28px; border-radius: 8px; border: 2px solid #6ee7b7;
+      background: transparent; color: #6ee7b7;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .gameover-btn:hover  { background: #0d3a2e; }
+    .gameover-btn.primary {
+      background: linear-gradient(135deg, #6ee7b7, #3b82f6);
+      border-color: transparent; color: #0f0f1a;
+    }
+    .gameover-btn.primary:hover { filter: brightness(1.1); }
+
+    /* ─── Lang selector ──────────────────────────────────────── */
+    #lang-selector {
+      position: fixed; top: 8px; right: 8px; z-index: 9999;
+      background: rgba(0,0,0,0.75); color: #fff;
+      border: 1px solid #555; border-radius: 4px;
+      padding: 3px 6px; font-size: 12px; cursor: pointer;
+    }
+    #lang-selector option { background: #222; }
+
+    /* ─── Mobile compacto ────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .tool-btn { width: 32px; height: 32px; font-size: 12px; }
+      .color-btn { width: 22px; height: 22px; }
+      #word-display { font-size: 20px; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'axiom-games-lang';
+      var saved = localStorage.getItem(STORAGE_KEY);
+      var lang = (saved === 'pt-BR' || saved === 'en')
+        ? saved
+        : ((navigator.language || '').startsWith('pt') ? 'pt-BR' : 'en');
+      document.documentElement.lang = lang;
+      window.__AXIOM_LANG__ = lang;
+    })();
+  </script>
+</head>
+
+<body>
+
+<select id="lang-selector" aria-label="Idioma / Language">
+  <option value="pt-BR">PT-BR</option>
+  <option value="en">EN</option>
+</select>
+
+<div id="app">
+
+  <!-- Header HUD (visível durante o jogo) -->
+  <header id="game-header">
+    <div class="hud-group">
+      <span id="hud-round" class="hud-badge">Rodada 1/5</span>
+      <span id="hud-score" class="hud-badge">Pontos: 0</span>
+    </div>
+    <span id="hud-time" class="hud-time">60s</span>
+  </header>
+
+  <!-- Área de jogo -->
+  <main id="game-area">
+
+    <!-- ── MENU ───────────────────────────────────────────────── -->
+    <section id="screen-menu" class="screen">
+      <div id="menu-title" class="menu-logo">Desenhe Isso!</div>
+      <div id="menu-subtitle" class="menu-subtitle">Desenhe — a IA tenta adivinhar!</div>
+      <div id="menu-pick" class="menu-pick">Escolha a dificuldade:</div>
+      <div class="diff-group">
+        <button id="btn-easy"   class="diff-btn selected">Fácil</button>
+        <button id="btn-medium" class="diff-btn">Médio</button>
+        <button id="btn-hard"   class="diff-btn">Difícil</button>
+      </div>
+      <button id="btn-play" class="play-btn">JOGAR</button>
+    </section>
+
+    <!-- ── PLAYING ────────────────────────────────────────────── -->
+    <section id="screen-playing" class="screen" style="display:none">
+
+      <!-- Palavra + status IA -->
+      <div id="word-strip">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span id="word-label">Desenhe:</span>
+          <span id="word-display">GATO</span>
+        </div>
+        <span id="ai-status" class="ai-status ai-idle">💭 Aguardando...</span>
+      </div>
+
+      <!-- Canvas -->
+      <div id="canvas-wrapper">
+        <canvas id="drawing-canvas"></canvas>
+      </div>
+
+      <!-- Toolbar -->
+      <div id="toolbar">
+        <!-- Tamanhos de caneta -->
+        <div class="tool-group">
+          <button id="btn-size-s" class="tool-btn selected" title="Caneta Pequena">P</button>
+          <button id="btn-size-m" class="tool-btn" title="Caneta Média">M</button>
+          <button id="btn-size-l" class="tool-btn" title="Caneta Grande">G</button>
+        </div>
+        <div class="tool-sep"></div>
+        <!-- Borracha + Limpar -->
+        <div class="tool-group">
+          <button id="btn-eraser" class="tool-btn" title="Borracha">⌫</button>
+          <button id="btn-clear"  class="tool-btn" title="Limpar tudo">🗑</button>
+        </div>
+        <div class="tool-sep"></div>
+        <!-- Undo / Redo -->
+        <div class="tool-group">
+          <button id="btn-undo" class="tool-btn" title="Desfazer (Ctrl+Z)" disabled>↩</button>
+          <button id="btn-redo" class="tool-btn" title="Refazer (Ctrl+Y)" disabled>↪</button>
+        </div>
+        <div class="tool-sep"></div>
+        <!-- Paleta de cores -->
+        <div id="color-palette"></div>
+      </div>
+
+    </section>
+
+    <!-- ── ROUND OVER ─────────────────────────────────────────── -->
+    <section id="screen-roundover" class="screen" style="display:none">
+      <div id="roundover-title" class="roundover-title won">🎉 A IA adivinhou!</div>
+      <div id="roundover-word"  class="roundover-info">A palavra era: GATO</div>
+      <div id="roundover-guess" class="roundover-info"></div>
+      <div id="roundover-points" class="roundover-points">+0 pontos</div>
+      <div id="roundover-total"  class="roundover-total">Pontos: 0</div>
+      <button id="btn-next" class="next-btn">Próxima →</button>
+    </section>
+
+    <!-- ── GAME OVER ──────────────────────────────────────────── -->
+    <section id="screen-gameover" class="screen" style="display:none">
+      <div id="gameover-title"  class="gameover-title">Jogo encerrado!</div>
+      <div id="gameover-score"  class="gameover-score">Pontuação final: 0</div>
+      <div id="gameover-rounds" class="gameover-rounds">0 de 5 rodadas acertadas</div>
+      <div id="gameover-history"></div>
+      <div class="gameover-btns">
+        <button id="btn-again" class="gameover-btn primary">Jogar novamente</button>
+        <button id="btn-menu"  class="gameover-btn">Menu</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Firebase SDK -->
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script defer src="/auth.js"></script>
+<script defer src="/profile.js"></script>
+
+<!-- Jogo -->
+<script type="module" src="./src/main.ts"></script>
+
+<script>
+  // Lang selector
+  (function () {
+    var sel = document.getElementById('lang-selector');
+    if (sel) {
+      sel.value = window.__AXIOM_LANG__ || 'pt-BR';
+      sel.addEventListener('change', function () {
+        localStorage.setItem('axiom-games-lang', sel.value);
+        location.reload();
+      });
+    }
+  })();
+
+  // Mostra header durante o jogo (observa mudanças nas sections)
+  var header = document.getElementById('game-header');
+  var observer = new MutationObserver(function () {
+    var playing = document.getElementById('screen-playing');
+    if (playing && playing.style.display !== 'none') {
+      header.classList.add('visible');
+    } else {
+      header.classList.remove('visible');
+    }
+  });
+  observer.observe(document.getElementById('game-area'), { subtree: true, attributes: true, attributeFilter: ['style'] });
+</script>
+
+</body>
+</html>
