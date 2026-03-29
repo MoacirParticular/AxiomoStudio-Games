@@ -7,6 +7,7 @@ export default defineConfig({
       '@shared': resolve(__dirname, 'shared'),
       '@cacador': resolve(__dirname, 'games/cacador-da-amazonia/src'),
       '@desenhe': resolve(__dirname, 'games/desenhe-isso/src'),
+      '@fluxo':   resolve(__dirname, 'games/fluxo-neon/src'),
     },
   },
   server: {
@@ -22,6 +23,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         'desenhe-isso': resolve(__dirname, 'games/desenhe-isso/index.html'),
+        'fluxo-neon':   resolve(__dirname, 'games/fluxo-neon/index.html'),
       },
       output: {
         manualChunks: {

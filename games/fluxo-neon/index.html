@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Fluxo Neon — Snake com estética neon, combos, power-ups e portais." />
+  <title>Fluxo Neon — Axiom Games</title>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #070712;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #e0e8ff;
+      touch-action: none;
+    }
+
+    /* Canvas fills viewport */
+    #game-canvas {
+      display: block;
+      position: fixed;
+      top: 0; left: 0;
+    }
+
+    /* Overlays sit above canvas */
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px 20px;
+      pointer-events: none;
+    }
+    .screen.active { display: flex; pointer-events: all; }
+
+    /* ─── Menu ────────────────────────────────────────────────── */
+    #screen-menu {
+      background: radial-gradient(ellipse at center, rgba(10,10,40,0.97) 0%, rgba(5,5,20,0.98) 100%);
+    }
+
+    .game-title {
+      font-size: clamp(36px, 8vw, 72px);
+      font-weight: 900;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #00ffcc, #00aaff, #aa44ff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      filter: drop-shadow(0 0 20px rgba(0,200,255,0.4));
+    }
+
+    .game-subtitle {
+      font-size: clamp(13px, 2.5vw, 17px);
+      color: #6688aa;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+      max-width: 480px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      font-size: 13px;
+      color: #99aacc;
+    }
+
+    .legend-icon { font-size: 18px; }
+
+    .play-btn {
+      margin-top: 8px;
+      padding: 16px 60px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #00ffcc, #0088ff);
+      color: #03030a;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+      box-shadow: 0 0 30px rgba(0,200,255,0.35);
+      text-transform: uppercase;
+    }
+    .play-btn:hover  { transform: translateY(-3px); filter: brightness(1.12); box-shadow: 0 0 45px rgba(0,200,255,0.55); }
+    .play-btn:active { transform: translateY(0); }
+
+    .controls-hint {
+      font-size: 12px;
+      color: #334455;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    /* ─── Game Over ───────────────────────────────────────────── */
+    #screen-gameover {
+      background: radial-gradient(ellipse at center, rgba(8,4,20,0.96) 0%, rgba(4,4,16,0.97) 100%);
+    }
+
+    .go-title {
+      font-size: clamp(28px, 6vw, 52px);
+      font-weight: 900;
+      background: linear-gradient(135deg, #ff2255, #ff6600);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+    }
+
+    .go-score-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .go-label {
+      font-size: 12px;
+      color: #445566;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .go-score {
+      font-size: clamp(36px, 8vw, 64px);
+      font-weight: 900;
+      color: #00ffcc;
+      text-shadow: 0 0 24px rgba(0,255,200,0.5);
+      font-family: monospace;
+    }
+
+    .go-best {
+      font-size: 14px;
+      color: #446688;
+    }
+    .go-best span { color: #0088ff; font-weight: 700; }
+
+    .go-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .go-btn {
+      padding: 13px 32px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .go-btn.primary {
+      border: none;
+      background: linear-gradient(135deg, #00ffcc, #0088ff);
+      color: #03030a;
+      box-shadow: 0 0 24px rgba(0,200,255,0.3);
+    }
+    .go-btn.primary:hover { filter: brightness(1.12); transform: translateY(-2px); }
+
+    .go-btn.secondary {
+      border: 2px solid rgba(0,150,255,0.35);
+      background: transparent;
+      color: #4488bb;
+    }
+    .go-btn.secondary:hover { border-color: #0088ff; color: #00aaff; }
+
+    /* ─── Lang selector ──────────────────────────────────────── */
+    #lang-selector {
+      position: fixed;
+      top: 8px; right: 8px;
+      z-index: 9999;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      border: 1px solid #334;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    #lang-selector option { background: #111; }
+
+    /* ─── Back to games link ─────────────────────────────────── */
+    .back-link {
+      position: fixed;
+      top: 8px; left: 8px;
+      z-index: 9999;
+      font-size: 12px;
+      color: #334466;
+      text-decoration: none;
+      padding: 3px 8px;
+      border: 1px solid #223;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.6);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .back-link:hover { color: #0088ff; border-color: #0055aa; }
+  </style>
+
+  <script>
+    (function () {
+      var k = 'axiom-games-lang';
+      var s = localStorage.getItem(k);
+      var l = (s === 'pt-BR' || s === 'en') ? s : ((navigator.language || '').startsWith('pt') ? 'pt-BR' : 'en');
+      document.documentElement.lang = l;
+      window.__AXIOM_LANG__ = l;
+    })();
+  </script>
+</head>
+<body>
+
+<a class="back-link" href="/">← Jogos</a>
+
+<select id="lang-selector" aria-label="Idioma / Language">
+  <option value="pt-BR">PT-BR</option>
+  <option value="en">EN</option>
+</select>
+
+<!-- Game canvas -->
+<canvas id="game-canvas"></canvas>
+
+<!-- ── MENU ──────────────────────────────────────────────────────────────── -->
+<div id="screen-menu" class="screen">
+  <div class="game-title">Fluxo Neon</div>
+  <div class="game-subtitle">Snake · Neon · Combos</div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <span class="legend-icon">🛡</span>
+      <span>Escudo — absorve 1 hit</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-icon">🐢</span>
+      <span>Lento — reduz velocidade</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-icon">🔄</span>
+      <span>Inverter — controles trocados</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-icon" style="color:#aa44ff">◉</span>
+      <span>Rift — teleporte!</span>
+    </div>
+  </div>
+
+  <button id="btn-play" class="play-btn">JOGAR</button>
+  <div class="controls-hint">WASD / Setas &nbsp;·&nbsp; Swipe no mobile</div>
+</div>
+
+<!-- ── GAME OVER ──────────────────────────────────────────────────────────── -->
+<div id="screen-gameover" class="screen">
+  <div class="go-title">Game Over</div>
+
+  <div class="go-score-block">
+    <div class="go-label">Pontuação</div>
+    <div class="go-score" id="go-final-score">0</div>
+    <div class="go-best">Recorde: <span id="go-best">0</span></div>
+  </div>
+
+  <div class="go-btns">
+    <button id="btn-play-again" class="go-btn primary">Jogar novamente</button>
+    <button id="btn-menu-back"  class="go-btn secondary">Menu</button>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer src="/auth.js"></script>
+<script defer src="/profile.js"></script>
+
+<script type="module" src="./src/main.ts"></script>
+
+<script>
+  // Lang selector
+  (function () {
+    var sel = document.getElementById('lang-selector');
+    if (sel) {
+      sel.value = window.__AXIOM_LANG__ || 'pt-BR';
+      sel.addEventListener('change', function () {
+        localStorage.setItem('axiom-games-lang', sel.value);
+        location.reload();
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
