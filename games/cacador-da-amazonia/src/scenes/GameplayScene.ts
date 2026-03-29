@@ -14,6 +14,8 @@ import { InputManager } from '../systems/InputManager';
 import { CameraSystem } from '../systems/CameraSystem';
 import { COLORS, SIZES, MAP, SPRITES, CHAR_SHEET, MONSTER_SHEET, SPRITE_SCALE, VIGOR } from '../config/assets';
 import { t } from '@shared/i18n';
+import { SoundManager } from '@shared/audio/SoundManager';
+import { GameIntro } from '@shared/ui/GameIntro';
 
 // ─── Constantes de Gameplay ───
 const PLAYER_SPEED = 150;
@@ -305,6 +307,20 @@ export class GameplayScene extends Scene {
   private monsterSpawnTimer: number = 45; // primeiro spawn apos 45s
   private agressivoCount = 0;
 
+  // Sound
+  private sound = SoundManager.getInstance();
+
+  // Intro / pausa
+  private paused = true;
+
+  // Screen flash feedback (acerto = verde, dano = vermelho)
+  private screenFlashGfx!: Graphics;
+  private screenFlashTimer = 0;
+  private screenFlashColor = 0x00ff00;
+
+  // Mute button text reference
+  private muteBtnText!: Text;
+
   // Game over flag
   private gameOver = false;
   private gameOverGfx: Container | null = null;
@@ -373,6 +389,44 @@ export class GameplayScene extends Scene {
 
     this.camera = new CameraSystem(this.worldContainer, this.app.screen.width, this.app.screen.height, MAP.worldW, MAP.worldH);
     this.camera.snapTo(this.playerX, this.playerY, 60);
+
+    this.showIntro();
+  }
+
+  private showIntro() {
+    const lang = (document.documentElement.lang ?? 'pt-BR') as 'pt-BR' | 'en';
+    const isPT = lang !== 'en';
+
+    const instrPT = [
+      '🗡  Clique no mapa para mover o caçador',
+      '🐗  Cace animais: aproxime-se e ataque automaticamente',
+      '🔥  Leve carne à fogueira — trabalhadores vão assar',
+      '🛡  Defenda a cerca: construa torres, cure com bronze',
+      '💰  Venda carne assada no balcão para ganhar bronze',
+      '⏱  Sobreviva 15 minutos para vencer!',
+    ];
+    const instrEN = [
+      '🗡  Click the map to move your hunter',
+      '🐗  Hunt animals: walk close to attack automatically',
+      '🔥  Bring raw meat to the grill — workers will cook it',
+      '🛡  Defend the fence: build towers, repair with bronze',
+      '💰  Sell cooked meat at the counter to earn bronze',
+      '⏱  Survive 15 minutes to win!',
+    ];
+
+    const intro = new GameIntro({
+      width: this.app.screen.width,
+      height: this.app.screen.height,
+      title: isPT ? 'Caçador da Amazônia' : 'Amazon Hunter',
+      instructions: isPT ? instrPT : instrEN,
+      playBtnLabel: isPT ? t('intro.play') : t('intro.play'),
+      onPlay: () => {
+        this.paused = false;
+        this.sound.unlock();
+      },
+    });
+
+    this.uiLayer.addChild(intro);
   }
 
   onExit() {
@@ -858,6 +912,65 @@ export class GameplayScene extends Scene {
     this.hudWorkers.x = 12;
     this.hudWorkers.y = 98;
     this.uiLayer.addChild(this.hudWorkers);
+
+    // ── Botão Mute (topo direito) ──────────────────────────────────────────
+    const muteBtnW = 40;
+    const muteBtnH = 30;
+    const muteBtnX = this.app.screen.width - muteBtnW - 8;
+    const muteBtnY = 8;
+
+    const muteBg = new Graphics();
+    muteBg.roundRect(muteBtnX, muteBtnY, muteBtnW, muteBtnH, 6)
+      .fill({ color: 0x000000, alpha: 0.55 });
+    this.uiLayer.addChild(muteBg);
+
+    this.muteBtnText = new Text({
+      text: this.sound.isMuted ? t('hud.mute') : t('hud.unmute'),
+      style: new TextStyle({ fontSize: 18, fontFamily: 'Arial, sans-serif' }),
+    });
+    this.muteBtnText.anchor.set(0.5);
+    this.muteBtnText.x = muteBtnX + muteBtnW / 2;
+    this.muteBtnText.y = muteBtnY + muteBtnH / 2;
+    this.uiLayer.addChild(this.muteBtnText);
+
+    // Área clicável do mute
+    const muteHit = new Graphics();
+    muteHit.rect(muteBtnX, muteBtnY, muteBtnW, muteBtnH).fill({ color: 0xffffff, alpha: 0.001 });
+    muteHit.eventMode = 'static';
+    muteHit.cursor = 'pointer';
+    muteHit.on('pointerdown', () => {
+      const nowMuted = this.sound.toggle();
+      this.muteBtnText.text = nowMuted ? t('hud.mute') : t('hud.unmute');
+    });
+    this.uiLayer.addChild(muteHit);
+
+    // ── Screen flash overlay (feedback visual) ─────────────────────────────
+    this.screenFlashGfx = new Graphics();
+    this.screenFlashGfx.rect(0, 0, this.app.screen.width, this.app.screen.height)
+      .fill({ color: 0x00ff00, alpha: 0 });
+    this.screenFlashGfx.zIndex = 500;
+    this.screenFlashGfx.alpha = 0;
+    this.screenFlashGfx.eventMode = 'none';
+    this.uiLayer.addChild(this.screenFlashGfx);
+  }
+
+  /** Dispara um flash de cor na tela (acerto = verde, dano = vermelho) */
+  private flashScreen(color: number) {
+    this.screenFlashColor = color;
+    this.screenFlashTimer = 0.25; // segundos
+    this.screenFlashGfx.clear();
+    this.screenFlashGfx.rect(0, 0, this.app.screen.width, this.app.screen.height)
+      .fill({ color, alpha: 1 });
+  }
+
+  private updateScreenFlash(dt: number) {
+    if (this.screenFlashTimer <= 0) {
+      if (this.screenFlashGfx.alpha > 0) this.screenFlashGfx.alpha = 0;
+      return;
+    }
+    this.screenFlashTimer -= dt;
+    const progress = Math.max(0, this.screenFlashTimer / 0.25);
+    this.screenFlashGfx.alpha = progress * 0.28;
   }
 
   private setupInput() {
@@ -1035,7 +1148,8 @@ export class GameplayScene extends Scene {
   // ─── Update ───
 
   update(dt: number) {
-    if (this.gameOver) return;
+    if (this.paused || this.gameOver) return;
+    this.updateScreenFlash(dt);
 
     this.gs.updateScaling(dt);
 
@@ -1414,6 +1528,7 @@ export class GameplayScene extends Scene {
 
     animal.anim.tint = 0xff0000;
     animal.hpBar.setProgress(animal.hp / animal.maxHp);
+    this.sound.hit();
 
     if (animal.hp <= 0) {
       this.killAnimal(animal);
@@ -1426,6 +1541,8 @@ export class GameplayScene extends Scene {
     m.anim.tint = 0xff0000;
     m.hpBar.setProgress(Math.max(0, m.hp / m.maxHp));
     this.attackCooldown = ATTACK_COOLDOWN;
+    this.sound.hit();
+    this.flashScreen(0x00ff88);
 
     this.spawnFloatingText(m.x, m.y - 20, `-${HERO_STATS.dano}`, '#ff8844');
 
@@ -1443,6 +1560,7 @@ export class GameplayScene extends Scene {
     const lootKey = m.isElite ? 'elite' : m.monsterType;
     const loot = MONSTER_LOOT[lootKey] || 5;
     this.gs.bronze += loot;
+    this.sound.coin();
     this.spawnFloatingText(m.x, m.y - 30, `+${loot}B`, '#ffd700');
     this.spawnFloatingText(m.x, m.y - 15, t('float.dead'), '#44ff44');
   }

@@ -107,6 +107,10 @@ const translations: Record<Lang, Record<string, string>> = {
     'gameover.stats': 'Abates: {0} | Monstros mortos: {1}',
     'gameover.currency': 'Bronze: {0} | Prata: {1} | Ouro: {2}',
     'gameover.play_again': 'Jogar Novamente',
+    // Intro / HUD global
+    'intro.play': 'Jogar',
+    'hud.mute': '🔇',
+    'hud.unmute': '🔊',
     // Meta (SEO)
     'meta.description': 'Universe Axiom Games - Jogue Cacador da Amazonia e outros jogos idle no seu navegador!',
   },
@@ -208,6 +212,10 @@ const translations: Record<Lang, Record<string, string>> = {
     'gameover.stats': 'Hunts: {0} | Monsters killed: {1}',
     'gameover.currency': 'Bronze: {0} | Silver: {1} | Gold: {2}',
     'gameover.play_again': 'Play Again',
+    // Intro / HUD global
+    'intro.play': 'Play',
+    'hud.mute': '🔇',
+    'hud.unmute': '🔊',
     // Meta (SEO)
     'meta.description': 'Universe Axiom Games - Play Cacador da Amazonia and other idle games in your browser!',
   },
