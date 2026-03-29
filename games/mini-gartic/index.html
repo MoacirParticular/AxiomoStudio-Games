@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Mini Gartic — Jogo de desenho multiplayer em tempo real. Crie salas, desenhe e adivinhe!" />
+  <title>Mini Gartic — Axiom Games</title>
+
+  <script>
+    (function () {
+      var s = localStorage.getItem('axiom-games-lang');
+      var l = (s === 'pt-BR' || s === 'en') ? s : ((navigator.language||'').startsWith('pt') ? 'pt-BR' : 'en');
+      document.documentElement.lang = l;
+      window.__AXIOM_LANG__ = l;
+    })();
+  </script>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f0f1a;
+      color: #f0f0f0;
+    }
+    #app { width: 100vw; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* ─── Lang selector ──────────────────────────────── */
+    #lang-selector {
+      position: fixed; top: 8px; right: 8px; z-index: 9999;
+      background: rgba(0,0,0,.75); color: #fff; border: 1px solid #555;
+      border-radius: 4px; padding: 3px 6px; font-size: 12px; cursor: pointer;
+    }
+    #lang-selector option { background: #222; }
+
+    /* ─── Error toast ────────────────────────────────── */
+    #error-msg {
+      display: none;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #7f1d1d; color: #fca5a5; padding: 10px 20px;
+      border-radius: 8px; font-size: 14px; z-index: 9998;
+      box-shadow: 0 4px 12px rgba(0,0,0,.5); max-width: 90vw; text-align: center;
+    }
+
+    /* ─── Common ─────────────────────────────────────── */
+    .screen { display: none; width: 100%; height: 100%; }
+    .screen.active { display: flex; }
+    button {
+      cursor: pointer; border: none; font-family: inherit;
+      transition: all .15s; border-radius: 8px;
+    }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    input {
+      font-family: inherit; border-radius: 8px;
+      outline: none; transition: border-color .15s;
+    }
+
+    /* ─── Buttons ─────────────────────────────────────── */
+    .btn-primary {
+      background: linear-gradient(135deg, #6ee7b7, #3b82f6);
+      color: #0f0f1a; font-size: 16px; font-weight: 700;
+      padding: 12px 32px;
+      box-shadow: 0 4px 16px rgba(110,231,183,.25);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-secondary {
+      background: #1a1a2e; color: #6ee7b7;
+      border: 2px solid #6ee7b7; font-size: 15px; font-weight: 600;
+      padding: 10px 24px;
+    }
+    .btn-secondary:hover:not(:disabled) { background: #0d3a2e; }
+    .btn-ghost {
+      background: transparent; color: #9ca3af;
+      border: 1px solid #374151; font-size: 13px;
+      padding: 7px 16px;
+    }
+    .btn-ghost:hover { border-color: #6b7280; color: #d1d5db; }
+
+    /* ─── HOME SCREEN ────────────────────────────────── */
+    #screen-home {
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 20px; padding: 24px;
+      background: radial-gradient(ellipse at center, #1a1a3e 0%, #0f0f1a 70%);
+    }
+    .home-logo {
+      font-size: clamp(32px, 7vw, 56px); font-weight: 900;
+      background: linear-gradient(135deg, #6ee7b7, #3b82f6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; text-align: center;
+    }
+    .home-sub {
+      font-size: clamp(13px, 2vw, 16px); color: #9ca3af; text-align: center;
+    }
+    .home-form {
+      display: flex; flex-direction: column; gap: 12px;
+      width: 100%; max-width: 360px;
+    }
+    .home-form input {
+      padding: 12px 16px; font-size: 15px;
+      background: #1a1a2e; border: 2px solid #2d2d4e; color: #f0f0f0;
+    }
+    .home-form input:focus { border-color: #6ee7b7; }
+    .home-form input::placeholder { color: #6b7280; }
+    .home-divider {
+      text-align: center; color: #6b7280; font-size: 13px;
+      position: relative;
+    }
+    .home-divider::before, .home-divider::after {
+      content: ''; position: absolute; top: 50%; width: 40%;
+      height: 1px; background: #2d2d4e;
+    }
+    .home-divider::before { left: 0; }
+    .home-divider::after { right: 0; }
+    .join-row { display: flex; gap: 8px; }
+    .join-row input { flex: 1; text-transform: uppercase; letter-spacing: 3px; text-align: center; font-weight: 700; }
+
+    /* ─── LOBBY SCREEN ───────────────────────────────── */
+    #screen-lobby {
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; padding: 24px;
+      background: radial-gradient(ellipse at center, #1a1a3e 0%, #0f0f1a 70%);
+    }
+    .lobby-code-box {
+      text-align: center; background: #1a1a2e;
+      border: 2px solid #2d2d4e; border-radius: 12px; padding: 16px 24px;
+    }
+    .lobby-code-label { font-size: 12px; color: #9ca3af; margin-bottom: 4px; }
+    .lobby-code-value {
+      font-size: clamp(28px, 6vw, 40px); font-weight: 900;
+      letter-spacing: 6px; color: #6ee7b7; cursor: pointer;
+    }
+    .lobby-code-hint { font-size: 11px; color: #6b7280; margin-top: 4px; }
+    .lobby-players-title { font-size: 14px; color: #9ca3af; }
+    #lobby-players {
+      width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 6px;
+      max-height: 240px; overflow-y: auto;
+    }
+    .lobby-player {
+      display: flex; align-items: center; gap: 8px;
+      background: #1a1a2e; border-radius: 8px; padding: 10px 14px;
+      font-size: 14px;
+    }
+    .lobby-player.host { border-left: 3px solid #6ee7b7; }
+    .player-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .player-dot.online { background: #22c55e; }
+    .player-dot.offline { background: #6b7280; }
+    .you-badge { font-size: 11px; color: #6b7280; margin-left: auto; }
+    .lobby-actions { display: flex; flex-direction: column; gap: 8px; align-items: center; width: 100%; max-width: 360px; }
+
+    /* ─── GAME SCREEN ────────────────────────────────── */
+    #screen-game {
+      flex-direction: column;
+    }
+    .game-top {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 6px 12px; background: #1a1a2e; border-bottom: 1px solid #2d2d4e;
+      flex-shrink: 0; min-height: 44px;
+    }
+    #round-info { font-size: 12px; color: #9ca3af; }
+    #drawer-name { font-size: 13px; color: #a5b4fc; flex: 1; text-align: center; }
+    .word-box {
+      display: flex; align-items: center; gap: 8px;
+    }
+    #word-label { font-size: 11px; color: #9ca3af; }
+    #word-display {
+      font-size: clamp(16px, 3vw, 22px); font-weight: 800;
+      color: #fbbf24; letter-spacing: 2px;
+    }
+    #word-display.drawer-word { color: #6ee7b7; }
+    .timer {
+      font-size: 18px; font-weight: 700; color: #6ee7b7;
+      background: #2d2d4e; border-radius: 6px; padding: 3px 10px;
+      min-width: 50px; text-align: center; flex-shrink: 0;
+    }
+    .timer.warn { color: #fbbf24; }
+    .timer.urgent { color: #ef4444; animation: pulse .6s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+
+    .game-body {
+      flex: 1; display: flex; overflow: hidden;
+    }
+
+    /* Canvas area */
+    .canvas-area {
+      flex: 1; display: flex; flex-direction: column;
+      min-width: 0;
+    }
+    #canvas-wrapper {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #141420; overflow: hidden;
+    }
+    #drawing-canvas {
+      display: block; max-width: 100%; max-height: 100%;
+      aspect-ratio: 800 / 550;
+      border-radius: 4px; box-shadow: 0 0 0 2px #2d2d4e;
+      touch-action: none;
+    }
+
+    /* Toolbar */
+    #toolbar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+      padding: 6px 10px; background: #1a1a2e;
+      border-top: 1px solid #2d2d4e; flex-shrink: 0;
+    }
+    .tool-sep { width: 1px; height: 28px; background: #2d2d4e; margin: 0 2px; }
+    .tool-btn {
+      width: 34px; height: 34px; border-radius: 6px;
+      background: #2d2d4e; color: #d1d5db; font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid transparent; flex-shrink: 0;
+    }
+    .tool-btn:hover { border-color: #6ee7b7; color: #6ee7b7; }
+    .tool-btn.selected { border-color: #6ee7b7; background: #0d3a2e; color: #6ee7b7; }
+    #size-group { display: flex; gap: 4px; }
+    #color-palette { display: flex; gap: 4px; flex-wrap: wrap; }
+    .color-btn {
+      width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+      transition: transform .15s, box-shadow .15s; flex-shrink: 0;
+    }
+    .color-btn:hover { transform: scale(1.2); }
+    .color-btn.selected { box-shadow: 0 0 0 3px #6ee7b7; transform: scale(1.15); }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px; flex-shrink: 0; display: flex; flex-direction: column;
+      background: #12121e; border-left: 1px solid #2d2d4e;
+      overflow: hidden;
+    }
+    #players-list {
+      padding: 8px; display: flex; flex-direction: column; gap: 4px;
+      max-height: 180px; overflow-y: auto; border-bottom: 1px solid #2d2d4e;
+    }
+    .player-row {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; padding: 4px 6px; border-radius: 6px;
+    }
+    .player-row.me { background: #1a1a2e; }
+    .player-row.guessed { opacity: .6; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot.on { background: #22c55e; }
+    .dot.off { background: #6b7280; }
+    .pname { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pscore { font-weight: 700; color: #fbbf24; font-size: 11px; }
+    .check { color: #22c55e; font-size: 12px; margin-left: 2px; }
+
+    /* Chat */
+    #chat-messages {
+      flex: 1; overflow-y: auto; padding: 8px;
+      display: flex; flex-direction: column; gap: 4px;
+      font-size: 12px;
+    }
+    .chat-msg { line-height: 1.4; word-break: break-word; }
+    .chat-msg.system { color: #9ca3af; font-style: italic; }
+    .chat-msg.correct { color: #6ee7b7; font-weight: 600; }
+    .chat-input-row {
+      display: flex; gap: 6px; padding: 8px;
+      border-top: 1px solid #2d2d4e; flex-shrink: 0;
+    }
+    #chat-input {
+      flex: 1; padding: 7px 10px; font-size: 13px;
+      background: #1a1a2e; border: 1px solid #2d2d4e; color: #f0f0f0;
+    }
+    #chat-input:focus { border-color: #6ee7b7; }
+    #chat-input:disabled { opacity: .5; cursor: not-allowed; }
+    #btn-send {
+      background: #6ee7b7; color: #0f0f1a;
+      font-weight: 700; font-size: 13px; padding: 7px 12px;
+      border-radius: 6px;
+    }
+    #btn-send:hover:not(:disabled) { filter: brightness(1.1); }
+    #btn-send:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* ─── ROUND END SCREEN ───────────────────────────── */
+    #screen-roundend {
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; padding: 24px;
+      background: radial-gradient(ellipse at center, #1a2030 0%, #0f0f1a 70%);
+    }
+    .re-title {
+      font-size: clamp(22px, 5vw, 32px); font-weight: 800;
+      color: #6ee7b7; text-align: center;
+    }
+    #roundend-word { font-size: 18px; color: #fbbf24; font-weight: 700; }
+    #roundend-guessers { font-size: 14px; color: #9ca3af; text-align: center; }
+    #roundend-scores {
+      width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 6px;
+      max-height: 200px; overflow-y: auto;
+    }
+    .re-score-row {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #1a1a2e; border-radius: 8px; padding: 10px 14px; font-size: 14px;
+    }
+    .re-score-row.me { border-left: 3px solid #6ee7b7; }
+    #roundend-waiting { font-size: 13px; color: #9ca3af; text-align: center; }
+    .re-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    /* ─── GAME OVER SCREEN ───────────────────────────── */
+    #screen-gameover {
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; padding: 24px;
+      background: radial-gradient(ellipse at center, #1a2030 0%, #0f0f1a 70%);
+    }
+    #gameover-winner {
+      font-size: clamp(22px, 5vw, 36px); font-weight: 900;
+      background: linear-gradient(135deg, #6ee7b7, #3b82f6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    #gameover-scores {
+      width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .score-row {
+      display: flex; align-items: center; gap: 12px;
+      background: #1a1a2e; border-radius: 8px; padding: 12px 16px; font-size: 15px;
+    }
+    .score-row.me { border-left: 3px solid #6ee7b7; }
+    .medal { font-size: 20px; flex-shrink: 0; }
+    .score-name { flex: 1; }
+    .score-pts { font-weight: 800; color: #fbbf24; }
+    .go-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    /* ─── Mobile ─────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .sidebar { width: 100%; flex-direction: row; max-height: 200px; border-left: none; border-top: 1px solid #2d2d4e; }
+      .game-body { flex-direction: column; }
+      #players-list { max-height: 80px; border-bottom: none; border-right: 1px solid #2d2d4e; width: 120px; flex-shrink: 0; }
+      #chat-messages { flex: 1; max-height: 120px; }
+      .chat-input-row { flex-shrink: 0; }
+      .tool-btn { width: 30px; height: 30px; font-size: 12px; }
+      .color-btn { width: 22px; height: 22px; }
+      #toolbar { gap: 4px; padding: 5px 8px; }
+    }
+    @media (max-width: 400px) {
+      #word-display { font-size: 14px; }
+      .timer { font-size: 15px; padding: 2px 7px; }
+    }
+  </style>
+</head>
+<body>
+
+<select id="lang-selector" aria-label="Idioma / Language">
+  <option value="pt-BR">PT-BR</option>
+  <option value="en">EN</option>
+</select>
+
+<div id="error-msg"></div>
+
+<div id="app">
+
+  <!-- ═══════════════════════════════════════════════
+       HOME — Entrar / Criar sala
+  ═══════════════════════════════════════════════ -->
+  <section id="screen-home" class="screen active" style="display:flex">
+    <div class="home-logo">🎨 Mini Gartic</div>
+    <div class="home-sub">Desenhe — seus amigos adivinham em tempo real!</div>
+
+    <form class="home-form" onsubmit="return false">
+      <input
+        id="player-name"
+        type="text"
+        placeholder="Seu apelido"
+        maxlength="20"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+      />
+
+      <button id="btn-create" class="btn-primary" type="button">
+        ✨ Criar Nova Sala
+      </button>
+
+      <div class="home-divider">ou entre em uma sala</div>
+
+      <div class="join-row">
+        <input
+          id="room-code"
+          type="text"
+          placeholder="CÓDIGO"
+          maxlength="6"
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+        />
+        <button id="btn-join" class="btn-secondary" type="button">
+          Entrar
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       LOBBY — Aguardando jogadores
+  ═══════════════════════════════════════════════ -->
+  <section id="screen-lobby" class="screen" style="display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px; background:radial-gradient(ellipse at center,#1a1a3e 0%,#0f0f1a 70%)">
+
+    <div class="home-logo" style="font-size:clamp(20px,4vw,32px)">🎨 Mini Gartic</div>
+
+    <div class="lobby-code-box">
+      <div class="lobby-code-label">Código da Sala</div>
+      <div class="lobby-code-value" id="lobby-code" title="Clique para copiar">------</div>
+      <div class="lobby-code-hint">Compartilhe este código com seus amigos</div>
+    </div>
+
+    <div class="lobby-players-title">Jogadores na sala:</div>
+    <div id="lobby-players"></div>
+
+    <div class="lobby-actions">
+      <button id="btn-start" class="btn-primary" style="display:none" disabled>
+        Iniciar Jogo (0/8)
+      </button>
+      <div id="lobby-waiting" style="font-size:13px;color:#9ca3af;text-align:center">
+        Aguardando o host iniciar o jogo...
+      </div>
+      <button id="btn-leave-lobby" class="btn-ghost">Sair da Sala</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       GAME — Tela principal
+  ═══════════════════════════════════════════════ -->
+  <section id="screen-game" class="screen" style="display:none; flex-direction:column">
+
+    <!-- Header top -->
+    <div class="game-top">
+      <span id="round-info">Rodada 1/1</span>
+      <span id="drawer-name">✏️ ...</span>
+      <div class="word-box">
+        <span id="word-label">Adivinhe:</span>
+        <span id="word-display">_ _ _ _</span>
+      </div>
+      <span id="round-timer" class="timer">60s</span>
+      <button id="btn-leave-game" class="btn-ghost" style="font-size:11px;padding:4px 8px">Sair</button>
+    </div>
+
+    <!-- Body: canvas + sidebar -->
+    <div class="game-body">
+
+      <!-- Canvas area -->
+      <div class="canvas-area">
+        <div id="canvas-wrapper">
+          <canvas id="drawing-canvas"></canvas>
+        </div>
+
+        <!-- Toolbar (só para desenhista) -->
+        <div id="toolbar" style="display:none">
+          <div id="size-group"></div>
+          <div class="tool-sep"></div>
+          <button id="btn-eraser" class="tool-btn" title="Borracha">⌫</button>
+          <button id="btn-clear"  class="tool-btn" title="Limpar tudo">🗑</button>
+          <div class="tool-sep"></div>
+          <div id="color-palette"></div>
+        </div>
+      </div>
+
+      <!-- Sidebar: jogadores + chat -->
+      <aside class="sidebar">
+        <div id="players-list"></div>
+        <div id="chat-messages"></div>
+        <div class="chat-input-row">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Digite seu palpite..."
+            maxlength="60"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+          <button id="btn-send">→</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       ROUND END — Entre rodadas
+  ═══════════════════════════════════════════════ -->
+  <section id="screen-roundend" class="screen" style="display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px; background:radial-gradient(ellipse at center,#1a2030 0%,#0f0f1a 70%)">
+    <div class="re-title">🖼️ Fim da Rodada!</div>
+    <div id="roundend-word">A palavra era: ???</div>
+    <div id="roundend-guessers">Ninguém acertou 😔</div>
+
+    <div id="roundend-scores"></div>
+
+    <div id="roundend-waiting"></div>
+
+    <div class="re-actions">
+      <button id="btn-next-round" class="btn-primary" style="display:none">
+        Próxima Rodada →
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       GAME OVER — Fim de jogo
+  ═══════════════════════════════════════════════ -->
+  <section id="screen-gameover" class="screen" style="display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px; background:radial-gradient(ellipse at center,#1a2030 0%,#0f0f1a 70%)">
+    <div id="gameover-winner">🏆 Fim de jogo!</div>
+    <div style="font-size:14px;color:#9ca3af">Placar final</div>
+    <div id="gameover-scores"></div>
+    <div class="go-actions">
+      <button id="btn-play-again" class="btn-primary">Jogar Novamente</button>
+    </div>
+  </section>
+
+</div><!-- #app -->
+
+<!-- Firebase SDK -->
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<!-- Firebase init (auth.js inicializa o app, mas também inicializamos aqui se necessário) -->
+<script defer src="/auth.js"></script>
+<script defer src="/profile.js"></script>
+
+<!-- Firebase init redundante para garantir que Firestore esteja disponível -->
+<script>
+  window.addEventListener('load', function() {
+    var FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyDKcUkAkv6E2uZuJYWLmgK1SaO-8M_6bjE',
+      authDomain: 'axiomstudiofinal.firebaseapp.com',
+      projectId: 'axiomstudiofinal',
+      storageBucket: 'axiomstudiofinal.firebasestorage.app',
+      messagingSenderId: '871666345052',
+      appId: '1:871666345052:web:e364a5dfd07ab5cf777299'
+    };
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(FIREBASE_CONFIG);
+      }
+      // Habilita cache offline para reconexão
+      firebase.firestore().settings({ cacheSizeBytes: firebase.firestore.CACHE_SIZE_UNLIMITED });
+      firebase.firestore().enablePersistence({ synchronizeTabs: true }).catch(function(){});
+    } catch(e) {}
+  });
+</script>
+
+<!-- Copy room code on click -->
+<script>
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.id === 'lobby-code') {
+      var text = e.target.textContent;
+      if (navigator.clipboard && text && text !== '------') {
+        navigator.clipboard.writeText(text).then(function() {
+          e.target.title = 'Copiado!';
+          setTimeout(function(){ e.target.title = 'Clique para copiar'; }, 2000);
+        });
+      }
+    }
+  });
+</script>
+
+<!-- Jogo -->
+<script type="module" src="./src/main.ts"></script>
+
+</body>
+</html>

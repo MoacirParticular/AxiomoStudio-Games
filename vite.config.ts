@@ -4,11 +4,12 @@ import { resolve } from 'path';
 export default defineConfig({
   resolve: {
     alias: {
-      '@shared':  resolve(__dirname, 'shared'),
-      '@cacador': resolve(__dirname, 'games/cacador-da-amazonia/src'),
-      '@desenhe': resolve(__dirname, 'games/desenhe-isso/src'),
-      '@fluxo':   resolve(__dirname, 'games/fluxo-neon/src'),
-      '@icehop':  resolve(__dirname, 'games/ice-hop/src'),
+      '@shared':    resolve(__dirname, 'shared'),
+      '@cacador':   resolve(__dirname, 'games/cacador-da-amazonia/src'),
+      '@desenhe':   resolve(__dirname, 'games/desenhe-isso/src'),
+      '@fluxo':     resolve(__dirname, 'games/fluxo-neon/src'),
+      '@icehop':    resolve(__dirname, 'games/ice-hop/src'),
+      '@minigartic': resolve(__dirname, 'games/mini-gartic/src'),
     },
   },
   server: {
@@ -26,6 +27,7 @@ export default defineConfig({
         'desenhe-isso': resolve(__dirname, 'games/desenhe-isso/index.html'),
         'fluxo-neon':   resolve(__dirname, 'games/fluxo-neon/index.html'),
         'ice-hop':      resolve(__dirname, 'games/ice-hop/index.html'),
+        'mini-gartic':  resolve(__dirname, 'games/mini-gartic/index.html'),
       },
       output: {
         manualChunks: {
