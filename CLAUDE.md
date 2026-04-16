@@ -1,5 +1,9 @@
 # CLAUDE.md
 
+> **PRODUTO ARQUIVADO** — Games esta pausado. Nao faz parte do ecossistema Produtos/ do Axioma Studios atualmente. Repo proprio com git independente (branch develop). Moacir volta quando quiser.
+
+> **⚠ ANTES DE TUDO: ler `~/SextaFeira/CLAUDE.md`** — tem as regras globais do ecossistema (REGRAS 0 a 25). Este arquivo aqui so tem o que e especifico deste produto.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project Overview
@@ -81,3 +85,10 @@ Core loop: **Hunt → Collect drops → Process (fogueira/bancada/caldeirao) →
 ## Language
 
 Game content, variable names, and comments are in **Portuguese (Brazilian)**. Code structure (class names, method names) uses **English**.
+
+## Status
+
+- **Arquivado desde:** 2026-04-14
+- **Repo:** ~/AxiomaStudio/Universe-Axiom/Games/ (git independente, branch develop)
+- **Ultimo commit:** 29/mar/2026
+- **Tasks:** Firestore (axiomstudiofinal), devTasks/ com productId == "games". Dashboard: https://axiomstudiofinal.web.app/admin-dev
