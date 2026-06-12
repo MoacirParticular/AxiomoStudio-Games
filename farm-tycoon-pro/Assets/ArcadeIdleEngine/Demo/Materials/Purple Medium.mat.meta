@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0cddc620f7013a74ea77977f19adf009
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Demo/Materials/Purple Medium.mat
+  uploadId: 832734

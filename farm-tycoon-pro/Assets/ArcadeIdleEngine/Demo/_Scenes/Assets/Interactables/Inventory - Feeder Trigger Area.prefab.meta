@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a29a4aa8a8c2542e58b680ea7f10a7cf
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Interactables/Inventory - Feeder Trigger
+    Area.prefab
+  uploadId: 832734

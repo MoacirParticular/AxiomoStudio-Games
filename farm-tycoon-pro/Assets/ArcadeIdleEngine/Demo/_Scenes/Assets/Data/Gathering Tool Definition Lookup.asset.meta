@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 65e1ffb0516e848b0856134aa6a1ded3
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Data/Gathering Tool Definition Lookup.asset
+  uploadId: 832734

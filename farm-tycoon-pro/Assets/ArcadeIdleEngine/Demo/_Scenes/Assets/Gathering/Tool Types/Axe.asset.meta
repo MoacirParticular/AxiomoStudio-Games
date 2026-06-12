@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 189f8e7f9fc57460f9dd9569e5f0708d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Gathering/Tool Types/Axe.asset
+  uploadId: 832734

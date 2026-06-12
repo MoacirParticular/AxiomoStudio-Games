@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: bb3af8f2ebae0487a970642ba553c989
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Economy/Floating Text Resource Animator.asset
+  uploadId: 832734

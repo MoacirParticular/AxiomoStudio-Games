@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: ebdd046ce723b801584f091702eb2e4a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/ExternalAssets/OdinSerializer/Utilities/Extensions/GarbageFreeIterators.cs
+  uploadId: 832734

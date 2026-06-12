@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: eed5eead6b2794d609666f01b00e9fe1
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Workers/Gatherer Worker.prefab
+  uploadId: 832734

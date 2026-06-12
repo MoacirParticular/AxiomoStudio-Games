@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: cdaa8254d7f3548f7bfe3db5c07f13cc
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Spawners/Blue Gem Spawner Definition.asset
+  uploadId: 832734

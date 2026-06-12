@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 739df0a5b36d647d6bd19a7f6c4d4734
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Sellers/Sample Game Seller Floating Text
+    Definition.asset
+  uploadId: 832734

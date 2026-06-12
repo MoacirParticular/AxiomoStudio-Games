@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: af844c4d5d5dc46d1bbcb157b5dcdc77
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Demo/ExternalAssets/kenney_survival-kit/Models/FBX
+    format/toolShovel.prefab
+  uploadId: 832734

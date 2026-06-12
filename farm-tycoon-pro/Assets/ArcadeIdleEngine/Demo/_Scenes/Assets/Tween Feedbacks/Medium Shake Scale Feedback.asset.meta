@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 399e2fa44c204421ebb53679dc8aed67
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Tween Feedbacks/Medium Shake Scale Feedback.asset
+  uploadId: 832734

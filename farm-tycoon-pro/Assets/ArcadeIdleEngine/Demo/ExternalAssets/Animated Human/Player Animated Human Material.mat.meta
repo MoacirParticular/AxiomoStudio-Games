@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: fcc665ce659a9c949ab93e667ccc856b
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Demo/ExternalAssets/Animated Human/Player Animated
+    Human Material.mat
+  uploadId: 832734

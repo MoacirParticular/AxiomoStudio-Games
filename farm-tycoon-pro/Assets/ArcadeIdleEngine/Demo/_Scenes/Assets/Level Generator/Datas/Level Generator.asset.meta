@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: fd886815830791c42b4d4f277ebb7666
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Level Generator/Datas/Level Generator.asset
+  uploadId: 832734

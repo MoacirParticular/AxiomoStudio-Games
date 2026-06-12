@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f0997ca49e5a54085a44f59233a6500e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Workers/Carrier Worker Manager.asset
+  uploadId: 832734

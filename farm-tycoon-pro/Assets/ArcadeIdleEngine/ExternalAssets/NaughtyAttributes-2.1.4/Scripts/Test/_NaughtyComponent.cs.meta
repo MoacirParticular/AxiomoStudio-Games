@@ -1,0 +1,20 @@
+fileFormatVersion: 2
+guid: 9c928ea15ae74a44089beb2e534c1a35
+timeCreated: 1507996629
+licenseType: Store
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/ExternalAssets/NaughtyAttributes-2.1.4/Scripts/Test/_NaughtyComponent.cs
+  uploadId: 832734

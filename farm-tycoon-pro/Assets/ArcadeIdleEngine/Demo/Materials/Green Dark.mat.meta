@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 30065c49fc0b20342ad3b2bd291944d7
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Demo/Materials/Green Dark.mat
+  uploadId: 832734

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 695fc1b704a2b4aa3b5899e207ee8bd4
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Demo/ExternalAssets/kenney_survival-kit/Models/FBX
+    format/barrelOpen.prefab
+  uploadId: 832734

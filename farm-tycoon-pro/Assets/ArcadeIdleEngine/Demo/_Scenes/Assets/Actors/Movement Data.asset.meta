@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: c0233a32195bb864ab3b5fa00025e5c7
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Actors/Movement Data.asset
+  uploadId: 832734

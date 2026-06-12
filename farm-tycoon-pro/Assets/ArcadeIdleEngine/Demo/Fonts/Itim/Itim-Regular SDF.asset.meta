@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 0ff20c44c2f1e5f42ab56ba9e2192fc6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Demo/Fonts/Itim/Itim-Regular SDF.asset
+  uploadId: 832734

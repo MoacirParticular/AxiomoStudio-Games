@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: 4cd9b1351c304e98a90423a88bc8edf1
+timeCreated: 1700590661
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Scripts/Processors/Sellers/SellerFloatingTextDefinition.cs
+  uploadId: 832734

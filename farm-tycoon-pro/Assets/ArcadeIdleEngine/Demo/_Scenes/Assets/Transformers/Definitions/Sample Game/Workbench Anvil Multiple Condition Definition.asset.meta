@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: bff74f4b7fd7741dd86737e03be5d75e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Transformers/Definitions/Sample Game/Workbench
+    Anvil Multiple Condition Definition.asset
+  uploadId: 832734

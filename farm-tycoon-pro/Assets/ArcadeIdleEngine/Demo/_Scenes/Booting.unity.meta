@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 6758ce2638f654b7695a5d4ac785eaf2
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Demo/_Scenes/Booting.unity
+  uploadId: 832734

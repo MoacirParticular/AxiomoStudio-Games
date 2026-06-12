@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: b94d2a97a678d1a4e9fdf35c169afe01
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Demo/ExternalAssets/Ultimate Platformer Pack/Powerups
+    and Pickups/Fbx/Gold_Dark.mat
+  uploadId: 832734

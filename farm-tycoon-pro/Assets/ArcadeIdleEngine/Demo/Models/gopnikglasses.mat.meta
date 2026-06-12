@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8ef3fbfc001da1746ac7bb749cf24cfe
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Demo/Models/gopnikglasses.mat
+  uploadId: 832734

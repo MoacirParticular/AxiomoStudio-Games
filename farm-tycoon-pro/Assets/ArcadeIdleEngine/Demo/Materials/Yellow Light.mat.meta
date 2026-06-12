@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 11db001ecea284aad9b21566b6a12a9c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Demo/Materials/Yellow Light.mat
+  uploadId: 832734

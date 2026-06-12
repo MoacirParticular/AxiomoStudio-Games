@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: adcc9fbf2017d443f8ad3ec3f5354f70
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Economy/Coin Floating Image Resource
+    Animator.asset
+  uploadId: 832734

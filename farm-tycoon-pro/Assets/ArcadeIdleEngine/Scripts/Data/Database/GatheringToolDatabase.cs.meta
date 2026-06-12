@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: 93627b0ecca24dd0a7305c249ed5c96a
+timeCreated: 1698621290
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Scripts/Data/Database/GatheringToolDatabase.cs
+  uploadId: 832734

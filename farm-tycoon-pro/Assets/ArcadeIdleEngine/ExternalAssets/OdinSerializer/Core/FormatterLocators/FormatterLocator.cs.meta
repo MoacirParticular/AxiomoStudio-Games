@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 6305bc50e433cece90acc3c53bec9930
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/ExternalAssets/OdinSerializer/Core/FormatterLocators/FormatterLocator.cs
+  uploadId: 832734

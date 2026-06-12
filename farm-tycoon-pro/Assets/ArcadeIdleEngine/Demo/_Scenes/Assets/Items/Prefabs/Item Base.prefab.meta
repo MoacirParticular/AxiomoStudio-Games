@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 452422b75cea4f248ba271c2923eb826
+labels:
+- Pickable
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Items/Prefabs/Item Base.prefab
+  uploadId: 832734

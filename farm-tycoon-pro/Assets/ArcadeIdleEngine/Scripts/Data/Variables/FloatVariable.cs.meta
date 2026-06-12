@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: 1e27721c14af40be93bc373631d656aa
+timeCreated: 1726853678
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Scripts/Data/Variables/FloatVariable.cs
+  uploadId: 832734

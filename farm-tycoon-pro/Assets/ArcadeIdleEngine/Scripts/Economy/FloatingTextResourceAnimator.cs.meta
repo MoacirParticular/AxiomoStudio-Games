@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: 0db8066920aa4b4b99c893109f08d921
+timeCreated: 1700647290
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Scripts/Economy/FloatingTextResourceAnimator.cs
+  uploadId: 832734

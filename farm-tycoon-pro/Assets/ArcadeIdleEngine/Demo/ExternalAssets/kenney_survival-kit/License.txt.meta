@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: bd91d9bdbc23f4c96b5c2b1d1914c9a9
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Demo/ExternalAssets/kenney_survival-kit/License.txt
+  uploadId: 832734

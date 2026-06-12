@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 7bf6cdb61f2dda6418ec963c99454d6f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Demo/Models/gopnik2.mat
+  uploadId: 832734

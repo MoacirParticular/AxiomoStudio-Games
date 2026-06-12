@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8ece15d85fbfd4c0f83050505ca6af04
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Items/Definitions/Purple Star.asset
+  uploadId: 832734

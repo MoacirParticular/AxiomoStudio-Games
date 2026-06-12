@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: edebc532df7a46f45afba7963114b2f5
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Items/Definitions/Blue Gem.asset
+  uploadId: 832734

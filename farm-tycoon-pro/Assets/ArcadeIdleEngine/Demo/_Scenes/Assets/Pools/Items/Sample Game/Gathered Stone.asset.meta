@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 143b9e18bbb81477f853432b4ccbd8c6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Pools/Items/Sample Game/Gathered Stone.asset
+  uploadId: 832734

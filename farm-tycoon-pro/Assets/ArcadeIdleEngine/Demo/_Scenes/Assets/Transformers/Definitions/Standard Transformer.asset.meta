@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b9e45efff386b4a48b604f7686c0add1
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Transformers/Definitions/Standard Transformer.asset
+  uploadId: 832734

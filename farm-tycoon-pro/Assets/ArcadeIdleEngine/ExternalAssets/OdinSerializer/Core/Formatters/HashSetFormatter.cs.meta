@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: a7572d3606c1bc6685b6ed34b240f48a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/ExternalAssets/OdinSerializer/Core/Formatters/HashSetFormatter.cs
+  uploadId: 832734

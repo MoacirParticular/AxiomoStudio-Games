@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: cb3450cb8c5d64fb68f527384e06f29e
+labels:
+- Pickable
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Items/Prefabs/Sample Game/Gathered Item
+    Wood.prefab
+  uploadId: 832734

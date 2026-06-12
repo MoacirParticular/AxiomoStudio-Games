@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: b38a2bb650b7f8b69be753b1e997f47f
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/ExternalAssets/OdinSerializer/Utilities/Extensions/FieldInfoExtensions.cs
+  uploadId: 832734

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d62286bfafced4c15880b43bdd7e60bb
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Pools/Items/Showcase/Red Octahedron.asset
+  uploadId: 832734

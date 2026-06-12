@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: d9c31c5c7ea3490b95d38599778f37bc
+timeCreated: 1708814067
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Scripts/Interactables/TimerMonitor.cs
+  uploadId: 832734

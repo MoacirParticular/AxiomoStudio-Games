@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: f0d3776e976e04a50bf6e45cd461f48d
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Interactables/Inventory Collecting Trigger
+    Area.prefab
+  uploadId: 832734

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c3eb0bf5736e74fd881da53aeca37edf
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Actors/Canvas Joystick.prefab
+  uploadId: 832734

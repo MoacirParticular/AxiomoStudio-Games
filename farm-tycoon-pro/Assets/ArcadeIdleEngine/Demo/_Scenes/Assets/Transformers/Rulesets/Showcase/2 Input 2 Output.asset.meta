@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: ed63379700fcf7546bf4ff341a4a9a41
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Transformers/Rulesets/Showcase/2 Input
+    2 Output.asset
+  uploadId: 832734

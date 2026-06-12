@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: ca8479a4a6cef4914b5df99bfe10bd71
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Items/Definitions/Gathered Stone.asset
+  uploadId: 832734

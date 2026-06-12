@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 466f8cd41320545869b9463113bfef1a
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 234142
+  packageName: HyperCasual - Arcade Idle Engine
+  packageVersion: 4.2.1
+  assetPath: Assets/ArcadeIdleEngine/Assets/Items/Definitions/Green Gem.asset
+  uploadId: 832734
