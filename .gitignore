@@ -4,3 +4,6 @@ dist/
 *.log
 .env
 .env.local
+
+# Arquivos de contexto de sessao (REGRA 27 SextaFeira) — podem conter segredos, NUNCA commitar
+contexto*.md
